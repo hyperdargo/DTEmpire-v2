@@ -53,6 +53,10 @@ Music needs a Lavalink server. AI chat needs an OpenAI-compatible endpoint. Text
 
 `deploy/vps/` has a systemd service, an nginx site and a deploy script for a Linux server. All data is in `DATA_DIR`: back that folder up.
 
+### Pterodactyl
+
+Use a Node 24 Docker image and `index.js` as the main file. The first start builds everything and imports v2 data found in `data/`, after backing it up. v2's `.env` names still work. For the website, add `DISCORD_CLIENT_SECRET` and `PUBLIC_URL`; it listens on the server's own port, so point a reverse proxy at that.
+
 ## Moving from v2
 
 Stop both bots, then try the import without saving anything:
