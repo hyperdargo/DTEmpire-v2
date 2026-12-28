@@ -1,0 +1,24 @@
+---
+import '../styles/page.css';
+import '../styles/status.css';
+import Base from '../layouts/Base.astro';
+import { LINKS } from '../site.ts';
+---
+<Base title="Status: is DTEmpire Bot online right now?" description="Live status of DTEmpire Bot: whether it is connected to Discord, how fast it answers, how long it has been running and which version is live." path="/status">
+  <header class="wrap page-head"><h1>Is the bot online?</h1></header>
+  <div class="wrap status" id="status" data-state="loading">
+    <p class="state" id="state" role="status"><span class="dot" aria-hidden="true"></span><span id="state-text">Checking…</span></p>
+    <p class="soft" id="state-more">This takes a second.</p>
+    <dl class="facts" id="facts" hidden>
+      <div><dt>Answer time to Discord</dt><dd class="num" id="ping"></dd></div>
+      <div><dt>Running for</dt><dd class="num" id="uptime"></dd></div>
+      <div><dt>Servers</dt><dd class="num" id="guilds"></dd></div>
+      <div><dt>Version</dt><dd class="num" id="version"></dd></div>
+    </dl>
+    <div class="actions"><button class="btn btn-line" type="button" id="again" hidden>Check again</button><a class="btn btn-line" href={LINKS.support}>Ask in the support server</a></div>
+    <p class="soft" id="checked"></p>
+    <noscript><p class="note">This page needs JavaScript to ask the bot for its status. Without it, type <strong>/uptime</strong> in a server that has the bot.</p></noscript>
+    <section class="prose help" aria-labelledby="help"><h2 id="help">Online here, silent in your server?</h2><ul><li>Check that the bot can see the channel and has Send Messages and Embed Links there.</li><li>Check that its group of commands is on with <strong>/settings modules list</strong>.</li><li>If slash commands are missing, invite the bot again with the button above. Your settings stay.</li></ul></section>
+  </div>
+  <script>import '../scripts/status.ts';</script>
+</Base>

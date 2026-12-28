@@ -1,0 +1,27 @@
+---
+import '../styles/page.css';
+import Base from '../layouts/Base.astro';
+import Todo from '../components/Todo.astro';
+import { LINKS } from '../site.ts';
+---
+<Base title="Terms: the rules for using DTEmpire Bot" description="The rules for using DTEmpire Bot and its dashboard: what is allowed, who is responsible for a server, play money, availability and how to reach the operator." path="/terms">
+  <header class="wrap page-head"><h1>Terms</h1><p class="lead">The rules for using the bot and this website. By adding the bot or using the dashboard, you accept them.</p></header>
+  <div class="wrap prose legal">
+    <p class="note"><strong>Draft for the owner’s review.</strong> This is not legal advice. Highlighted parts must be filled in before launch. Last updated: <Todo what="date" /></p>
+    <section><h2>Who runs it</h2><p>DTEmpire Bot is operated from Nepal by <Todo what="legal name of the operator" />. Contact: <Todo what="contact email" /> or the <a href={LINKS.support}>support server</a>. DTEmpire Bot is an independent project and is not affiliated with Discord Inc.</p></section>
+    <section><h2>Using the bot</h2>
+      <p>You must be allowed to use Discord, and you must follow Discord’s Terms of Service and Community Guidelines. Do not use the bot to:</p>
+      <ul><li>harass people, spread illegal content or break anyone’s privacy;</li><li>send spam or unwanted mass messages;</li><li>attack, overload or get around the limits of the bot, the dashboard or Discord;</li><li>get harmful or illegal output from the AI features.</li></ul>
+      <p>We may block a person or server that breaks these rules.</p>
+    </section>
+    <section><h2>If you manage a server</h2><p>You decide which features run and who may use them. You are responsible for moderation decisions made in your server, for the messages the bot sends on your instructions, and for telling your members about features such as message logs, snipe and AI chat.</p></section>
+    <section><h2>Play money</h2><p>The economy, its betting games and its lottery use pretend money. It has no real value and cannot be bought, sold, withdrawn or exchanged. Balances may be reset. Giveaways are run by the server that posts them, not by us, and that server is responsible for the prize and for following local law.</p></section>
+    <section><h2>AI answers</h2><p>AI answers can be wrong or unsuitable. Do not rely on them for medical, legal, financial or safety decisions.</p></section>
+    <section><h2>Music</h2><p>Play only what you have the right to play. Songs come from outside services, which can remove or block them at any time.</p></section>
+    <section><h2>Price and availability</h2><p>The bot is free. We try to keep it online but do not promise that it always works or that data is never lost. Protection features lower risk but cannot stop every attack, so keep your own safeguards. We may change or end the service, and will give notice in the support server when we can.</p></section>
+    <section><h2>Source code</h2><p>The <a href={LINKS.source}>source code</a> has its own licence, which covers copying and changing it. These terms cover only the bot and website that we run.</p></section>
+    <section><h2>Responsibility and law</h2><p>As far as the law allows, we are not liable for indirect losses from using a free service. Nothing here removes rights that the law gives you. These terms follow the laws of Nepal, and disputes go to <Todo what="court or place for disputes" />. Please write to us first. Most problems can be solved that way.</p></section>
+    <section><h2>Changes</h2><p>We may update these terms. Important changes are announced in the support server before they apply. The <a href="/privacy">privacy page</a> explains how data is handled.</p></section>
+  </div>
+</Base>
+<style is:global>.legal { padding-bottom: var(--section); }</style>

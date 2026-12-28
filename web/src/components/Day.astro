@@ -1,0 +1,34 @@
+---
+import Chat from './Chat.astro';
+import Msg from './Msg.astro';
+import Cmd from './Cmd.astro';
+---
+<ol class="day">
+  <li>
+    <p class="day-time num">08:10</p>
+    <div class="day-text"><h3>Someone new arrives</h3><p>A greeting in the channel you choose, with an image card if you like. New members can also get a role on arrival, or prove they are a person first.</p></div>
+    <Chat channel="welcome"><Msg><p>Welcome <span class="at">@Kiran</span> to <strong>Himal Gamers</strong>! You are member number 128.</p></Msg></Chat>
+  </li>
+  <li>
+    <p class="day-time num">11:40</p>
+    <div class="day-text"><h3>A question that needs privacy</h3><p>One button opens a private channel for the member and your staff. Staff can claim it, and closing it saves a transcript.</p></div>
+    <Chat channel="support-0007"><Msg><div class="embed"><p class="embed-title">Support ticket 7</p><p>Hello <span class="at">@Sita</span>! Our support team will be with you soon. Add screenshots or anything else that helps.</p></div><div class="fake-btns"><span class="fake-btn">Claim</span><span class="fake-btn">Close</span></div></Msg></Chat>
+  </li>
+  <li>
+    <p class="day-time num">15:25</p>
+    <div class="day-text"><h3>An argument gets out of hand</h3><p>Every action becomes a numbered case with a reason. The member is told what happened and, if you allow it, can appeal.</p></div>
+    <Chat channel="general">
+      <Msg name="Asha" face="c"><p><Cmd plain slash="timeout user:@Kiran duration:10m reason:insults" caret="timeout @Kiran 10m insults" /></p></Msg>
+      <Msg><div class="embed ok"><p><strong>Case #13:</strong> timed out Kiran for 10m.</p></div></Msg>
+      <div class="dm"><p class="soft">Sent to Kiran as a direct message</p><div class="embed warn"><p>You were timed out in <strong>Himal Gamers</strong> for 10m.<br><strong>Reason:</strong> insults</p></div><div class="fake-btns"><span class="fake-btn">Appeal</span></div></div>
+    </Chat>
+  </li>
+  <li>
+    <p class="day-time num">19:00</p>
+    <div class="day-text"><h3>People come back for the game</h3><p>Jobs, houses, deposits, loans and a lottery, all in play money that has no real value. You can switch betting off and keep the rest.</p></div>
+    <Chat channel="economy">
+      <Msg name="Bibek" face="b"><p><Cmd plain text="economy daily" /></p></Msg>
+      <Msg><div class="embed ok"><p>You checked in and got $65, 72 XP and 1 point.<br>Streak: <strong>6</strong> days.</p></div></Msg>
+    </Chat>
+  </li>
+</ol>

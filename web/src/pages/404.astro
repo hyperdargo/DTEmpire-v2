@@ -1,0 +1,12 @@
+---
+import '../styles/page.css';
+import Base from '../layouts/Base.astro';
+---
+<Base title="Page not found on the DTEmpire Bot website (404)" description="This page does not exist on the DTEmpire Bot website. Search the commands, read the setup guide or go back to the home page instead." path="/404" noindex>
+  <div class="wrap page-head lost">
+    <h1>There is no page here</h1>
+    <p class="lead">The address may be mistyped, or the page has moved. Looking for a command? Search all of them.</p>
+    <div class="actions"><a class="btn btn-act" href="/commands">Search commands</a><a class="btn btn-line" href="/">Go to the home page</a></div>
+  </div>
+</Base>
+<style is:global>.actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; } .lost { min-height: 55svh; }</style>

@@ -1,35 +1,17 @@
-# Secrets
 .env
-.env.local
+.env.*
+!.env.example
 *.key
 *.pem
-
-# Dependencies
 node_modules/
-
-# Data files (runtime)
-data/*.json
-data/*.db
-!data/*.example.json
-
-# Logs
-logs/
+dist/
+web/dist/
+web/.astro/
+/data/
+/logs/
 *.log
-
-# OS
+/coverage/
 .DS_Store
 Thumbs.db
-
-# Archives
-*.rar
-*.zip
-
-# IDE
 .vscode/
 .idea/
-*.swp
-*.swo
-
-# Build outputs
-dist/
-build/

@@ -1,0 +1,10 @@
+---
+import '../styles/chat.css';
+/** A window with example Discord messages. Always labelled as an example. */
+interface Props { channel: string; class?: string }
+---
+<figure class:list={['chat', Astro.props.class]}>
+  <figcaption class="chat-bar"><span># {Astro.props.channel}</span><span class="soft">Example</span></figcaption>
+  <div class="chat-body"><slot /></div>
+  <slot name="after" />
+</figure>

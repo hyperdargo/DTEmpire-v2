@@ -1,0 +1,63 @@
+---
+import '../styles/page.css';
+import Base from '../layouts/Base.astro';
+import Todo from '../components/Todo.astro';
+import { LINKS } from '../site.ts';
+---
+<Base title="Privacy: what DTEmpire Bot stores and why" description="What DTEmpire Bot stores about servers and members, what it only processes in passing, who receives data, how long it is kept and how to have it deleted." path="/privacy">
+  <header class="wrap page-head"><h1>Privacy</h1><p class="lead">What the bot keeps, what it only reads in passing, and how to have your data removed.</p></header>
+  <div class="wrap prose legal">
+    <p class="note"><strong>Draft for the owner’s review.</strong> This is not legal advice. Highlighted parts must be filled in before launch. Last updated: <Todo what="date" /></p>
+    <section><h2>Who is responsible</h2>
+      <p>DTEmpire Bot is operated from Nepal by <Todo what="legal name of the operator, and registration details if any" />. For privacy questions, requests or complaints, write to <Todo what="contact email" /> or ask for a private ticket in the <a href={LINKS.support}>support server</a>. We answer within <Todo what="response time, for example 15 days" />.</p>
+      <p>This page covers the bot and website we run. Someone else’s copy of the open-source code is their responsibility.</p>
+    </section>
+    <section><h2>What we store</h2>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Stored data"><table class="wide stack"><thead><tr><th scope="col">Data</th><th scope="col">Why</th><th scope="col">How long</th></tr></thead><tbody>
+        <tr><th scope="row">Server settings: IDs of channels and roles, texts you write, word lists and custom commands</th><td data-label="Why">To run the features a server turns on</td><td data-label="Kept">Until changed, or 30 days after the bot is removed</td></tr>
+        <tr><th scope="row">Settings audit log: who changed which setting, and when</th><td data-label="Why">So a server can see who changed what</td><td data-label="Kept">180 days</td></tr>
+        <tr><th scope="row">Moderation cases: member and moderator IDs, action, reason, time, and appeals</th><td data-label="Why">So staff can see what happened and why</td><td data-label="Kept">Until staff delete the case or on request</td></tr>
+        <tr><th scope="row">Levels and economy: XP, message and voice-minute counts, play money, jobs, property, bets and tickets</th><td data-label="Why">To run levels and the economy game</td><td data-label="Kept">Until reset by the server or on request</td></tr>
+        <tr><th scope="row">Tickets: who opened and handled them, form answers and a transcript of the messages</th><td data-label="Why">So staff can look back at a closed ticket</td><td data-label="Kept">Transcripts: 90 days unless the server chooses 1 to 365</td></tr>
+        <tr><th scope="row">Birthdays, if you enter one: day, month, the year if you give it, and whether to show your age</th><td data-label="Why">To announce your birthday in that server</td><td data-label="Kept">Until you remove it with /birthday remove</td></tr>
+        <tr><th scope="row">Reminders: your text, the time and where to send it</th><td data-label="Why">To send the reminder</td><td data-label="Kept">Until it is sent or you delete it</td></tr>
+        <tr><th scope="row">Polls, giveaways, suggestions, starboard posts, invites, AFK notes and similar feature records</th><td data-label="Why">To run those features</td><td data-label="Kept">Finished polls and giveaways: 90 days. Reviewed suggestions: 180 days. Others stay until deleted</td></tr>
+        <tr><th scope="row">Server backups, if an administrator makes one: roles, channels and settings, never messages</th><td data-label="Why">To restore a damaged server</td><td data-label="Kept">Until the server owner deletes it</td></tr>
+      </tbody></table></div>
+      <p>When the bot is removed from a server, that server’s data is deleted 30 days later. Adding the bot back before then keeps it. Server staff can ask us to delete it sooner.</p>
+    </section>
+    <section><h2>Message content</h2>
+      <p>The bot reads messages in channels it can see, because automod, prefix commands, levels, sticky messages and other features depend on them. It does not keep a copy of ordinary messages. Text is stored only where a feature needs it, such as ticket transcripts, suggestions, reminders and custom commands.</p>
+      <p>If a server turns on message logs, edited and deleted messages are posted to a log channel in that same server. The staff there control that channel.</p>
+      <p><strong>Snipe</strong> shows recently deleted messages to staff. It is off by default. When a server turns it on, deleted messages stay in the bot’s memory for up to one hour and are never written to disk. You can opt out in every server with <strong>/snipe privacy</strong>.</p>
+    </section>
+    <section><h2>AI chat and speech</h2>
+      <p>When you use AI chat, or write in a channel a server has set aside for it, your message is sent to our AI provider, <Todo what="name of the AI provider and a link to its privacy policy" />, to make the answer. The recent conversation is sent along for context. We hold it in memory for up to 30 minutes and do not write it to disk. The provider’s own rules apply to what it receives. Do not send it anything private.</p>
+      <p>Text to speech sends the text you type to the speech service we use, <Todo what="who runs the text-to-speech service, and how long it keeps text and audio" />.</p>
+    </section>
+    <section><h2>Dashboard sign-in</h2>
+      <p>Signing in with Discord uses the <strong>identify</strong> and <strong>guilds</strong> permissions. They give us your user ID, name, avatar and the list of your servers. We do not get your password, email address or messages.</p>
+      <p>A sign-in lasts up to 7 days, or until you sign out. The access keys Discord gives us are stored encrypted. We use only the cookies needed to sign you in and keep you signed in. This website has no analytics, ads or trackers, and remembers your choice of / or ^ in your browser only.</p>
+    </section>
+    <section><h2>Who else receives data</h2>
+      <ul>
+        <li>Discord, which the bot works through.</li>
+        <li>The AI provider and the speech service, only when those features are used.</li>
+        <li>Music sources, which receive the search words or link for a song but not who asked.</li>
+        <li>Our hosting provider: <Todo what="hosting provider and country where the data is stored" />.</li>
+      </ul>
+      <p>We do not sell data, use it for advertising or use it to train AI models. We share it with authorities only when the law requires it.</p>
+    </section>
+    <section><h2>Your choices</h2>
+      <p>You can ask for a copy of your data, a correction or deletion, by email or in the support server. We will ask you to prove that the Discord account is yours. Some records belong to a server’s staff, such as moderation cases. We may need to keep those while they protect other people, and will tell you if so.</p>
+      <p>If you are unhappy with our answer, you can complain to the authorities in your country.</p>
+    </section>
+    <section><h2>Children</h2>
+      <p>The bot is for people old enough to use Discord, which means 13 or older, or more where local law says so. We do not knowingly keep data about younger children. If you believe we have, contact us and we will delete it.</p>
+    </section>
+    <section><h2>Security and changes</h2>
+      <p>Only the operator has access to the database. Staff of a server see the records of their own server. If a leak puts people at risk, we will announce it in the support server and contact affected server owners where we can. Important changes to this page are announced there too.</p>
+    </section>
+  </div>
+</Base>
+<style is:global>.legal { padding-bottom: var(--section); } .wide { min-width: 44rem; } .wide th { width: 42%; font-weight: 600; } .wide td { width: 29%; }</style>

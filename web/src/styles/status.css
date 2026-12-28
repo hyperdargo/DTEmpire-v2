@@ -1,0 +1,12 @@
+.status { padding-bottom: var(--section); }
+.status > * + * { margin-top: var(--s4); }
+.state { display: flex; align-items: center; gap: .5em; font: 800 var(--t-2xl)/1.1 var(--display); font-stretch: 112%; }
+.dot { flex: none; width: .6em; height: .6em; border-radius: 50%; margin-top: -.1em; background: var(--control); }
+[data-state='online'] .dot { background: var(--ok); }
+[data-state='offline'] .dot { background: var(--bad-fill); border-radius: 2px; }
+[data-state='error'] .dot { background: var(--warn); clip-path: polygon(50% 0, 100% 100%, 0 100%); border-radius: 0; }
+.facts { display: flex; flex-wrap: wrap; gap: var(--s6) clamp(2rem, 6vw, 5rem); padding-block: var(--s6); border-block: 1px solid var(--line); }
+.facts dt { color: var(--soft); }
+.facts dd { font: 750 var(--t-xl)/1.3 var(--display); }
+.status .actions { display: flex; flex-wrap: wrap; gap: var(--s3); }
+.status .help { margin-top: var(--s16); }

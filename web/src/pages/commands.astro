@@ -1,0 +1,49 @@
+---
+import '../styles/page.css';
+import '../styles/commands.css';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import PrefixKeys from '../components/PrefixKeys.astro';
+import Usage from '../components/Usage.astro';
+import { actionCount, categories, commandCount } from '../data/commands.ts';
+
+/** Discord's own screens use other words than its API for these. */
+const SHOWN: Readonly<Record<string, string>> = { 'Manage Guild': 'Manage Server', 'Moderate Members': 'Timeout Members' };
+const needs = (list: readonly string[]) => (list.length ? `Needs ${list.map((name) => SHOWN[name] ?? name).join(' and ')}` : '');
+const haystack = (c: (typeof categories)[number]['commands'][number]) => [c.name, ...c.aliases, c.description, ...c.subcommands.flatMap((s) => [s.path, s.description])].join(' ').toLowerCase();
+---
+<Base title="Commands: every DTEmpire Bot command and option" description={`Search all ${commandCount} DTEmpire Bot commands for moderation, protection, tickets, levels, economy and music, with usage, aliases and the permission each one needs.`} path="/commands">
+  <header class="wrap page-head">
+    <h1>Commands</h1>
+    <p class="lead">{commandCount} commands, {actionCount} actions. Words in <strong>&lt;angle brackets&gt;</strong> are required and words in <strong>[square brackets]</strong> are optional.</p>
+  </header>
+  <div class="finder">
+    <div class="wrap">
+      <form class="find-box" id="finder" role="search" hidden><label for="q">Search commands</label><div class="find-in"><Icon name="search" /><input id="q" name="q" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search"></div></form>
+      <div class="cat-box" id="cat-box" hidden><label for="cat">Group</label><select id="cat" autocomplete="off"><option value="">All groups</option>{categories.map((c) => <option value={c.id}>{c.name}</option>)}</select></div>
+      <PrefixKeys legend="Show with" />
+    </div>
+  </div>
+  <div class="wrap">
+    <p class="found num" id="found" role="status"></p>
+    {categories.map((c) => (
+      <section class="cat" id={c.id} data-cat aria-labelledby={`h-${c.id}`}>
+        <h2 id={`h-${c.id}`}>{c.name}</h2><p>{c.description}</p>
+        <ul class="cmds">{c.commands.map((cmd) => (
+          <li id={`cmd-${cmd.name}`} data-find={haystack(cmd)}>
+            <h3><Usage usage={cmd.usage} path={cmd.name} /></h3>
+            <div><p>{cmd.description}</p>{(cmd.permissions.length > 0 || cmd.aliases.length > 0) && <p class="meta">{cmd.permissions.length > 0 && <span>{needs(cmd.permissions)}</span>}{cmd.aliases.length > 0 && <span>Also works as {cmd.aliases.map((a) => `^${a}`).join(', ')}</span>}</p>}</div>
+            {cmd.subcommands.length > 0 && (
+              <details><summary><Icon name="down" />{cmd.subcommands.length} {cmd.subcommands.length === 1 ? 'action' : 'actions'}<span class="sr"> of {cmd.name}</span></summary>
+                <ul class="subs">{cmd.subcommands.map((s) => <li data-sub={`${s.path} ${s.description}`.toLowerCase()}><p><Usage usage={s.usage} path={s.path} /></p><div><p>{s.description}</p>{s.permissions.join() !== cmd.permissions.join() && s.permissions.length > 0 && <p class="meta">{needs(s.permissions)}</p>}</div></li>)}</ul>
+              </details>
+            )}
+          </li>
+        ))}</ul>
+      </section>
+    ))}
+    <div class="none" id="none" hidden><h2>No command matches that</h2><p>Try a shorter word such as “ban” or “ticket”, or look at every group.</p><button class="btn btn-line" type="button" id="clear">Show all commands</button></div>
+    <div class="commands-end"></div>
+  </div>
+  <script>import '../scripts/commands.ts';</script>
+</Base>
