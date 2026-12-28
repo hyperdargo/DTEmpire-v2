@@ -72,16 +72,49 @@ export function post(config: AiConfig, path: string, body: unknown, limits: Limi
   }, limits, config.key);
 }
 
-/** Reads the OpenAI shape, plus the two plain fields the old provider used. */
+interface ReplyPart { message?: { content?: unknown }; delta?: { content?: unknown } }
+interface ReplyJson { choices?: ReplyPart[]; response?: unknown; text?: unknown; error?: unknown }
+
+function parse(text: string): ReplyJson | undefined {
+  try {
+    const value: unknown = JSON.parse(text);
+    return value !== null && typeof value === 'object' ? value : undefined;
+  } catch { return undefined; }
+}
+
+const wholeText = (json: ReplyJson): unknown => json.choices?.[0]?.message?.content ?? json.response ?? json.text;
+
+/**
+ * Some routers stream (`data: {...}` lines) even when asked not to, or add `data: [DONE]` after a normal answer.
+ * A whole answer wins over the pieces; an error or a broken piece fails the request instead of returning half a reply.
+ */
+function readStream(body: string): string {
+  const events = body.split(/\r?\n/).map((line) => line.replace(/^data:/, '').trim()).filter((line) => line.startsWith('{'));
+  const parts = events.map(parse);
+  if (!parts.length || parts.includes(undefined)) throw new UpstreamError('response is not JSON', true);
+  const good = parts as ReplyJson[];
+  if (good.some((part) => part.error)) throw new UpstreamError('the stream reported an error', true);
+  const whole = good.map(wholeText).find((text) => typeof text === 'string' && text.trim());
+  if (typeof whole === 'string') return whole;
+  return good.map((part) => part.choices?.[0]?.delta?.content).filter((text) => typeof text === 'string').join('');
+}
+
+/** Reads the OpenAI shape, whole or streamed, plus the two plain fields the old provider used. */
 export function readReply(data: Buffer): string {
-  let json: { choices?: { message?: { content?: unknown } }[]; response?: unknown; text?: unknown } | null;
-  try { json = JSON.parse(data.toString('utf8')) as typeof json; } catch { throw new UpstreamError('response is not JSON', true); }
-  const text = json?.choices?.[0]?.message?.content ?? json?.response ?? json?.text;
+  const body = data.toString('utf8').replace(/data:\s*\[DONE\]\s*$/, '').trim();
+  const json = parse(body);
+  const text = json ? wholeText(json) : readStream(body);
   if (typeof text !== 'string' || !text.trim()) throw new UpstreamError('response has no text', true);
   return text.trim().slice(0, MAX_REPLY_CHARACTERS);
 }
 
 export async function requestChat(config: AiConfig, messages: readonly ChatMessage[]): Promise<string> {
-  const { data } = await post(config, '/v1/chat/completions', { model: config.model, messages }, { timeoutMs: CHAT_TIMEOUT_MS, maxBytes: MAX_CHAT_BYTES });
-  return readReply(data);
+  const { data, type } = await post(config, '/v1/chat/completions', { model: config.model, messages, stream: false }, { timeoutMs: CHAT_TIMEOUT_MS, maxBytes: MAX_CHAT_BYTES });
+  try {
+    return readReply(data);
+  } catch (err) {
+    // The kind and size of the answer are enough to find the cause; its text may hold a member's words.
+    if (err instanceof UpstreamError) throw new UpstreamError(`${err.message} (${type.slice(0, 60) || 'no content type'}, ${data.length} bytes)`, err.charged);
+    throw err;
+  }
 }
