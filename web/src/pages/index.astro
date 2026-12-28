@@ -1,0 +1,74 @@
+---
+import '../styles/home.css';
+import Base from '../layouts/Base.astro';
+import PrefixKeys from '../components/PrefixKeys.astro';
+import HeroDemo from '../components/HeroDemo.astro';
+import Day from '../components/Day.astro';
+import DashPreview from '../components/DashPreview.astro';
+import Chat from '../components/Chat.astro';
+import Msg from '../components/Msg.astro';
+import Cmd from '../components/Cmd.astro';
+import { LINKS, NAME, SITE } from '../site.ts';
+import { actionCount, actionsIn, categories, commandCount } from '../data/commands.ts';
+
+const refusals = [
+  'You can’t ban someone whose top role is equal to or above yours.',
+  'I can’t manage that role: move my role above it first.',
+  'Nobody can ban the server owner.',
+];
+const schema = { '@type': 'SoftwareApplication', name: NAME, url: `${SITE}/`, applicationCategory: 'CommunicationApplication', operatingSystem: 'Discord', description: 'Open-source Discord bot for moderation, protection, tickets, levels, a play-money economy and music.', image: `${SITE}/og.png`, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, publisher: { '@type': 'Organization', name: 'DTEmpire', url: LINKS.main } };
+---
+<Base title="DTEmpire Bot: moderation, tickets, levels and music" description="An open-source Discord bot that handles moderation, raids, tickets, levels, a play-money economy and music. Use slash commands or type ^ instead." path="/" onBot cta={false} schema={schema}>
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-text">
+        <h1>Keep order in your Discord. Give people a reason to stay.</h1>
+        <p class="lead">DTEmpire looks after moderation, raids and tickets, and adds levels, an economy and music. Pick how you like to type.</p>
+        <PrefixKeys />
+        <div class="actions"><a class="btn btn-act" href={LINKS.invite}>Add to server</a><a class="btn btn-navy" href="/commands">See all commands</a></div>
+      </div>
+      <HeroDemo />
+    </div>
+  </section>
+
+  <section class="wrap band" aria-labelledby="day">
+    <div class="head"><h2 id="day">One day in a server</h2><p class="soft">The server and its members are made up. The replies are what the bot really sends.</p></div>
+    <Day />
+  </section>
+
+  <section class="safe" aria-labelledby="safe">
+    <div class="wrap">
+      <div class="safe-text">
+        <h2 id="safe">It says no, even to admins</h2>
+        <p>Moderation bots hold dangerous permissions, so this one checks the person asking as well as itself. Role order counts on every action, from chat and from the dashboard.</p>
+        <ul class="says">{refusals.map((text) => <li class="embed bad">{text}</li>)}</ul>
+        <p>Anti-nuke watches for a staff account that suddenly deletes channels or bans people, and takes its dangerous roles away. Only the server owner can change it.</p>
+        <p>Automod, anti-raid, anti-nuke, verification and snipe stay off until you turn them on.</p>
+        <p><a href="/privacy">What the bot stores</a></p>
+      </div>
+      <Chat channel="mod-log"><Msg><div class="embed bad"><p class="embed-title">Anti-nuke alert</p><p><span class="at">@OldAdmin</span> in <strong>Himal Gamers</strong></p><dl><div><dt>What happened</dt><dd>3 channels deleted within 60 seconds</dd></div><div><dt>What I did</dt><dd>They have no dangerous permissions left. Removed: Admin, Event team.<br>The server owner can undo this with <Cmd slash="antinuke restore" caret="antinuke restore" />.</dd></div></dl></div></Msg></Chat>
+    </div>
+  </section>
+
+  <section class="wrap band" aria-labelledby="all">
+    <div class="head"><h2 id="all">Everything it can do</h2><p class="soft">{commandCount} commands with {actionCount} actions between them. Switch off any group you don’t need.</p></div>
+    <ul class="groups">{categories.map((c) => <li><a href={`/commands#${c.id}`}><strong>{c.name}</strong><span>{c.description}</span><span class="num count">{actionsIn(c)} actions</span></a></li>)}</ul>
+  </section>
+
+  <section class="wrap band dash" aria-labelledby="dash">
+    <div><h2 id="dash">Settings you can see</h2><p>Sign in with Discord, choose a server you manage, and change settings in a form instead of remembering commands. The audit log shows who changed what.</p><a class="btn btn-line" href="/dashboard">Open the dashboard</a></div>
+    <DashPreview />
+  </section>
+
+  <section class="add" aria-labelledby="add">
+    <div class="wrap">
+      <h2 id="add">Add it to your server</h2>
+      <ol class="steps">
+        <li><h3>Invite the bot</h3><p>You need the Manage Server permission. The bot works without Administrator.</p></li>
+        <li><h3>Move its role up</h3><p>In Server Settings, Roles, drag the bot’s role above the roles it should manage.</p></li>
+        <li><h3>Choose what runs</h3><p>Open the dashboard, or type <Cmd plain slash="settings modules list" caret="settings modules list" />.</p></li>
+      </ol>
+      <div class="actions"><a class="btn btn-navy" href={LINKS.invite}>Add to server</a><a class="add-link" href="/docs">Read the setup guide</a></div>
+    </div>
+  </section>
+</Base>

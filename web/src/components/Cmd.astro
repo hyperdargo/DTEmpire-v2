@@ -1,0 +1,11 @@
+---
+/** A command in both typing styles. Give `slash`/`caret` when the arguments differ; no prefix characters. */
+interface Props { text?: string; slash?: string; caret?: string; plain?: boolean }
+const { text = '', slash = text, caret = text, plain = false } = Astro.props;
+const Tag = plain ? 'span' : 'code';
+/** The prefix never ends a line without its command. */
+const split = (s: string) => { const [first = '', ...rest] = s.split(' '); return { first, rest: rest.length ? ` ${rest.join(' ')}` : '' }; };
+const a = split(slash);
+const b = split(caret);
+---
+<Tag class="cmd"><span class="c-slash"><span class="nb"><b>/</b>{a.first}</span>{a.rest}</span><span class="c-caret"><span class="nb"><b>^</b>{b.first}</span>{b.rest}</span></Tag>

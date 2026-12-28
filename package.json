@@ -1,26 +1,45 @@
 {
-  "name": "dtempire-v2",
-  "version": "26.8.18",
-  "description": "DTEmpire Discord Bot v26.8.18",
-  "main": "index.js",
+  "name": "dtempire",
+  "version": "3.0.0-beta.1",
+  "description": "DTEmpire, an all-in-one Discord bot",
+  "type": "module",
+  "main": "dist/index.js",
+  "license": "MIT",
+  "author": "DargoTamber",
+  "homepage": "https://bot.dtempire.com",
+  "engines": {
+    "node": ">=22.12"
+  },
   "scripts": {
-    "start": "node index.js"
+    "build": "tsc -p tsconfig.build.json",
+    "build:web": "npm --prefix web run build",
+    "start": "node dist/index.js",
+    "dev": "tsx watch src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "commands:export": "tsx src/tools/exportCommands.ts",
+    "import:legacy": "tsx src/import/cli.ts"
   },
   "dependencies": {
-    "@discordjs/voice": "^0.18.0",
-    "axios": "^1.18.1",
-    "chartjs-node-canvas": "^5.0.0",
-    "colors": "^1.4.0",
-    "discord.js": "^14.26.4",
-    "dotenv": "^16.6.1",
-    "moment": "^2.30.1",
-    "ms": "^2.1.3",
-    "play-dl": "^1.9.7",
-    "riffy": "^1.0.12",
-    "riffy-spotify": "^1.0.2",
-    "spotify-url-info": "^3.3.1",
-    "uuid": "^9.0.1"
+    "@fastify/cookie": "^11.1.6",
+    "@fastify/helmet": "^13.2.1",
+    "@fastify/rate-limit": "^11.3.1",
+    "@fastify/static": "^11.0.0",
+    "@napi-rs/canvas": "^1.2.1",
+    "better-sqlite3": "^13.2.0",
+    "discord.js": "^14.29.0",
+    "dotenv": "^18.0.10",
+    "fastify": "^5.12.10",
+    "lavalink-client": "^2.11.3",
+    "pino": "^10.4.0",
+    "zod": "^4.6.7"
   },
-  "author": "DargoTamber",
-  "license": "MIT"
+  "devDependencies": {
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "^26.6.12",
+    "pino-pretty": "^13.2.0",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
 }

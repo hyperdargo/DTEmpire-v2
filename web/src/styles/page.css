@@ -1,0 +1,41 @@
+/* Shared by the text pages. */
+.page-head { padding-block: clamp(2rem, 5vw, 4.5rem) clamp(1.5rem, 3vw, 2.5rem); }
+.page-head h1 { max-width: 18ch; }
+.page-head .lead { margin-top: var(--s4); max-width: 60ch; font-size: var(--t-lg); color: var(--soft); }
+.prose > * + * { margin-top: var(--s4); }
+.prose h2 { margin-top: var(--s16); font-size: clamp(1.625rem, 1.4rem + 1vw, 2.25rem); }
+.prose h3 { margin-top: var(--s8); }
+.prose section + section { margin-top: var(--s16); }
+.prose section > * + * { margin-top: var(--s4); }
+.prose section > h2 { margin-top: 0; }
+.prose section > h3 { margin-top: var(--s8); }
+.prose ul, .prose ol { display: grid; gap: var(--s2); padding-left: 1.3em; max-width: 65ch; }
+.prose li::marker { color: var(--act); font-weight: 700; }
+.table-scroll { overflow-x: auto; }
+.table-scroll table { width: 100%; border-collapse: collapse; }
+th, td { padding: .8rem 1.25rem .65rem 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+th { font-weight: 700; }
+thead th { color: var(--soft); font-weight: 600; }
+pre { max-width: 100%; margin: 0; overflow-x: auto; padding: 1rem 1.1rem; border-radius: var(--r-md); background: var(--bg-deep); line-height: 1.6; }
+.note { max-width: 65ch; padding: 1rem 1.1rem .85rem; border-radius: var(--r-md); background: var(--surface); }
+.todo { padding: .1em .35em 0; border-radius: var(--r-sm); background: var(--act); color: var(--on-act); font-weight: 700; }
+.with-toc { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: var(--s8) clamp(2rem, 6vw, 6rem); padding-bottom: var(--section); align-items: start; }
+.toc { position: sticky; top: var(--s6); max-height: calc(100svh - 3rem); overflow: auto; }
+.toc h2 { font: 700 1rem/1.4 var(--body); letter-spacing: 0; color: var(--soft); }
+.toc a { display: flex; align-items: center; min-height: 2.75rem; padding-block: .3rem .15rem; line-height: 1.25; text-decoration: none; }
+.toc a:hover { text-decoration: underline; text-decoration-color: var(--act); }
+@media (max-width: 56rem) {
+  .with-toc { grid-template-columns: minmax(0, 1fr); }
+  .toc { position: static; max-height: none; padding: var(--s4); border-radius: var(--r-md); background: var(--surface); }
+  .toc ul { columns: 2; column-gap: var(--s6); }
+}
+@media (max-width: 24rem) { .toc ul { columns: 1; } }
+.prose > .note + section { margin-top: var(--s12); }
+@media (max-width: 40rem) {
+  /* Two- and three-column tables become a list of entries. */
+  .stack thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  .stack, .stack tbody, .stack tr, .stack th, .stack td { display: block; min-width: 0 !important; width: auto !important; }
+  .stack tr { padding-block: .9rem .75rem; border-bottom: 1px solid var(--line); }
+  .stack th, .stack td { padding: .1rem 0; border: 0; overflow-wrap: anywhere; }
+  .stack td[data-label]::before { content: attr(data-label) ': '; color: var(--soft); }
+}

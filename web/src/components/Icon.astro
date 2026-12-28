@@ -1,0 +1,5 @@
+---
+import { ICONS, type IconName } from '../icons.ts';
+interface Props { name: IconName }
+---
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">{ICONS[Astro.props.name].map((d) => <path d={d} />)}</svg>

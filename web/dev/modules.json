@@ -1,0 +1,1905 @@
+[
+ {
+  "id": "core",
+  "name": "General",
+  "description": "Prefix and which features are on.",
+  "enabled": true,
+  "locked": true,
+  "settings": [
+   {
+    "id": "core",
+    "title": "General",
+    "description": "Prefix and which features are on.",
+    "fields": [
+     {
+      "key": "prefix",
+      "label": "Command prefix",
+      "type": "text",
+      "help": "Leave empty for the default. Slash commands always work."
+     },
+     {
+      "key": "disabledCommands",
+      "label": "Disabled commands",
+      "type": "list",
+      "help": "Command names, one per line."
+     }
+    ],
+    "values": {
+     "prefix": "",
+     "disabledCommands": []
+    }
+   }
+  ]
+ },
+ {
+  "id": "utility",
+  "name": "Utility",
+  "description": "Help, reminders, announcements, custom commands, backups and server settings.",
+  "enabled": true,
+  "locked": true,
+  "settings": [
+   {
+    "id": "utility.snipe",
+    "title": "Snipe",
+    "description": "Lets moderators view recently deleted messages. Kept in memory for up to one hour, never on disk.",
+    "fields": [
+     {
+      "key": "enabled",
+      "label": "Remember deleted messages",
+      "type": "toggle",
+      "help": "Off by default for privacy. Members can opt out with /snipe privacy."
+     }
+    ],
+    "values": {
+     "enabled": false
+    }
+   },
+   {
+    "id": "utility.media",
+    "title": "Media notifications",
+    "description": "Where new videos and live streams are announced. Add creators with /medianotifi add.",
+    "fields": [
+     {
+      "key": "channel",
+      "label": "Notification channel",
+      "type": "channel",
+      "help": "Used for every creator that has no channel of its own."
+     }
+    ],
+    "values": {
+     "channel": ""
+    }
+   }
+  ]
+ },
+ {
+  "id": "moderation",
+  "name": "Moderation",
+  "description": "Bans, timeouts, warnings, numbered cases, appeals and channel tools.",
+  "enabled": true,
+  "locked": false,
+  "settings": [
+   {
+    "id": "moderation",
+    "title": "Moderation",
+    "description": "Messages to punished members, automatic punishments for repeated warnings, and appeals.",
+    "fields": [
+     {
+      "key": "dmOnAction",
+      "label": "Message members when they are punished",
+      "type": "toggle",
+      "help": "Sends the reason by direct message. Members with closed messages are still punished."
+     },
+     {
+      "key": "requireReason",
+      "label": "Moderators must give a reason",
+      "type": "toggle"
+     },
+     {
+      "key": "warnTimeoutAt",
+      "label": "Time out at this many active warnings",
+      "type": "number",
+      "min": 0,
+      "max": 50,
+      "help": "0 turns this off. Each further warning repeats the strongest punishment reached."
+     },
+     {
+      "key": "warnTimeoutMinutes",
+      "label": "Length of the automatic timeout (minutes)",
+      "type": "number",
+      "min": 1,
+      "max": 40320
+     },
+     {
+      "key": "warnKickAt",
+      "label": "Kick at this many active warnings",
+      "type": "number",
+      "min": 0,
+      "max": 50,
+      "help": "0 turns this off."
+     },
+     {
+      "key": "warnBanAt",
+      "label": "Ban at this many active warnings",
+      "type": "number",
+      "min": 0,
+      "max": 50,
+      "help": "0 turns this off."
+     },
+     {
+      "key": "warnExpiryDays",
+      "label": "Warnings expire after (days)",
+      "type": "number",
+      "min": 0,
+      "max": 365,
+      "help": "0 means warnings never expire."
+     },
+     {
+      "key": "appealsEnabled",
+      "label": "Let members appeal bans and timeouts",
+      "type": "toggle",
+      "help": "Adds an Appeal button to the direct message, so messages to punished members must be on."
+     },
+     {
+      "key": "appealsChannelId",
+      "label": "Appeals channel",
+      "type": "channel",
+      "help": "A staff-only channel where appeals are reviewed."
+     },
+     {
+      "key": "appealCooldownHours",
+      "label": "Hours between appeals by the same person",
+      "type": "number",
+      "min": 1,
+      "max": 720
+     }
+    ],
+    "values": {
+     "dmOnAction": true,
+     "requireReason": false,
+     "warnTimeoutAt": 0,
+     "warnTimeoutMinutes": 60,
+     "warnKickAt": 0,
+     "warnBanAt": 0,
+     "warnExpiryDays": 0,
+     "appealsEnabled": false,
+     "appealsChannelId": null,
+     "appealCooldownHours": 24
+    }
+   }
+  ]
+ },
+ {
+  "id": "protection",
+  "name": "Protection",
+  "description": "Automod, anti-raid, anti-nuke and verification.",
+  "enabled": true,
+  "locked": false,
+  "settings": [
+   {
+    "id": "protection.automod",
+    "title": "Automod",
+    "description": "Removes unwanted messages. Members with Manage Messages are never affected.",
+    "fields": [
+     {
+      "key": "wordsEnabled",
+      "label": "Bad words: on",
+      "type": "toggle"
+     },
+     {
+      "key": "wordsAction",
+      "label": "Bad words: action",
+      "type": "select",
+      "options": [
+       {
+        "value": "delete",
+        "label": "Delete the message"
+       },
+       {
+        "value": "warn",
+        "label": "Delete and warn"
+       },
+       {
+        "value": "timeout",
+        "label": "Delete and time out"
+       }
+      ]
+     },
+     {
+      "key": "words",
+      "label": "Bad words",
+      "type": "list",
+      "help": "One per line. Matches whole words, including common disguises. Use word* or *word* to match parts of words."
+     },
+     {
+      "key": "useGlobalWords",
+      "label": "Also use the built-in word list",
+      "type": "toggle"
+     },
+     {
+      "key": "invitesEnabled",
+      "label": "Invite links: on",
+      "type": "toggle"
+     },
+     {
+      "key": "invitesAction",
+      "label": "Invite links: action",
+      "type": "select",
+      "options": [
+       {
+        "value": "delete",
+        "label": "Delete the message"
+       },
+       {
+        "value": "warn",
+        "label": "Delete and warn"
+       },
+       {
+        "value": "timeout",
+        "label": "Delete and time out"
+       }
+      ]
+     },
+     {
+      "key": "linksEnabled",
+      "label": "Links: on",
+      "type": "toggle"
+     },
+     {
+      "key": "linksAction",
+      "label": "Links: action",
+      "type": "select",
+      "options": [
+       {
+        "value": "delete",
+        "label": "Delete the message"
+       },
+       {
+        "value": "warn",
+        "label": "Delete and warn"
+       },
+       {
+        "value": "timeout",
+        "label": "Delete and time out"
+       }
+      ]
+     },
+     {
+      "key": "linkChannels",
+      "label": "Channels where links are allowed",
+      "type": "channels"
+     },
+     {
+      "key": "linkDomains",
+      "label": "Domains allowed everywhere",
+      "type": "list",
+      "help": "One per line, such as example.com. Subdomains are included."
+     },
+     {
+      "key": "mentionsEnabled",
+      "label": "Mass mentions: on",
+      "type": "toggle"
+     },
+     {
+      "key": "mentionsAction",
+      "label": "Mass mentions: action",
+      "type": "select",
+      "options": [
+       {
+        "value": "delete",
+        "label": "Delete the message"
+       },
+       {
+        "value": "warn",
+        "label": "Delete and warn"
+       },
+       {
+        "value": "timeout",
+        "label": "Delete and time out"
+       }
+      ]
+     },
+     {
+      "key": "mentionLimit",
+      "label": "Most mentions in one message",
+      "type": "number",
+      "min": 1,
+      "max": 50
+     },
+     {
+      "key": "spamEnabled",
+      "label": "Message spam: on",
+      "type": "toggle"
+     },
+     {
+      "key": "spamAction",
+      "label": "Message spam: action",
+      "type": "select",
+      "options": [
+       {
+        "value": "delete",
+        "label": "Delete the message"
+       },
+       {
+        "value": "warn",
+        "label": "Delete and warn"
+       },
+       {
+        "value": "timeout",
+        "label": "Delete and time out"
+       }
+      ]
+     },
+     {
+      "key": "spamMessages",
+      "label": "Spam: most messages",
+      "type": "number",
+      "min": 3,
+      "max": 30
+     },
+     {
+      "key": "spamSeconds",
+      "label": "Spam: within this many seconds",
+      "type": "number",
+      "min": 2,
+      "max": 60
+     },
+     {
+      "key": "duplicatesEnabled",
+      "label": "Repeated messages: on",
+      "type": "toggle"
+     },
+     {
+      "key": "duplicatesAction",
+      "label": "Repeated messages: action",
+      "type": "select",
+      "options": [
+       {
+        "value": "delete",
+        "label": "Delete the message"
+       },
+       {
+        "value": "warn",
+        "label": "Delete and warn"
+       },
+       {
+        "value": "timeout",
+        "label": "Delete and time out"
+       }
+      ]
+     },
+     {
+      "key": "duplicateLimit",
+      "label": "Same message allowed this many times a minute",
+      "type": "number",
+      "min": 2,
+      "max": 20
+     },
+     {
+      "key": "capsEnabled",
+      "label": "Excessive capitals: on",
+      "type": "toggle"
+     },
+     {
+      "key": "capsAction",
+      "label": "Excessive capitals: action",
+      "type": "select",
+      "options": [
+       {
+        "value": "delete",
+        "label": "Delete the message"
+       },
+       {
+        "value": "warn",
+        "label": "Delete and warn"
+       },
+       {
+        "value": "timeout",
+        "label": "Delete and time out"
+       }
+      ]
+     },
+     {
+      "key": "capsPercent",
+      "label": "Capitals allowed (%)",
+      "type": "number",
+      "min": 50,
+      "max": 100,
+      "help": "Only messages with 12 or more letters are checked."
+     },
+     {
+      "key": "timeoutMinutes",
+      "label": "Timeout length (minutes)",
+      "type": "number",
+      "min": 1,
+      "max": 40320
+     },
+     {
+      "key": "exemptRoles",
+      "label": "Exempt roles",
+      "type": "roles"
+     },
+     {
+      "key": "exemptChannels",
+      "label": "Exempt channels",
+      "type": "channels"
+     }
+    ],
+    "values": {
+     "wordsEnabled": false,
+     "wordsAction": "delete",
+     "words": [],
+     "useGlobalWords": true,
+     "invitesEnabled": false,
+     "invitesAction": "delete",
+     "linksEnabled": false,
+     "linksAction": "delete",
+     "linkChannels": [],
+     "linkDomains": [],
+     "mentionsEnabled": false,
+     "mentionsAction": "delete",
+     "mentionLimit": 5,
+     "spamEnabled": false,
+     "spamAction": "delete",
+     "spamMessages": 6,
+     "spamSeconds": 5,
+     "duplicatesEnabled": false,
+     "duplicatesAction": "delete",
+     "duplicateLimit": 3,
+     "capsEnabled": false,
+     "capsAction": "delete",
+     "capsPercent": 75,
+     "timeoutMinutes": 10,
+     "exemptRoles": [],
+     "exemptChannels": []
+    }
+   },
+   {
+    "id": "protection.antiraid",
+    "title": "Anti-raid",
+    "description": "Reacts when many accounts join at once, or when very new accounts join.",
+    "fields": [
+     {
+      "key": "enabled",
+      "label": "Anti-raid on",
+      "type": "toggle"
+     },
+     {
+      "key": "joinCount",
+      "label": "Joins that count as a raid",
+      "type": "number",
+      "min": 3,
+      "max": 100
+     },
+     {
+      "key": "joinSeconds",
+      "label": "Within this many seconds",
+      "type": "number",
+      "min": 5,
+      "max": 300
+     },
+     {
+      "key": "minAccountAgeHours",
+      "label": "Minimum account age (hours)",
+      "type": "number",
+      "min": 0,
+      "max": 8760,
+      "help": "0 turns this check off. Younger accounts get the action below, raid or not."
+     },
+     {
+      "key": "action",
+      "label": "Action",
+      "type": "select",
+      "options": [
+       {
+        "value": "log",
+        "label": "Only log"
+       },
+       {
+        "value": "timeout",
+        "label": "Time out"
+       },
+       {
+        "value": "kick",
+        "label": "Kick"
+       },
+       {
+        "value": "ban",
+        "label": "Ban"
+       }
+      ]
+     },
+     {
+      "key": "timeoutMinutes",
+      "label": "Timeout length (minutes)",
+      "type": "number",
+      "min": 1,
+      "max": 40320
+     },
+     {
+      "key": "raidMinutes",
+      "label": "Raid mode length (minutes)",
+      "type": "number",
+      "min": 1,
+      "max": 1440
+     }
+    ],
+    "values": {
+     "enabled": false,
+     "joinCount": 10,
+     "joinSeconds": 15,
+     "minAccountAgeHours": 0,
+     "action": "timeout",
+     "timeoutMinutes": 60,
+     "raidMinutes": 15
+    }
+   },
+   {
+    "id": "protection.antinuke",
+    "title": "Anti-nuke",
+    "description": "Stops one account from destroying the server. Only the server owner can change this.",
+    "fields": [
+     {
+      "key": "enabled",
+      "label": "Anti-nuke on",
+      "type": "toggle"
+     },
+     {
+      "key": "action",
+      "label": "Action",
+      "type": "select",
+      "options": [
+       {
+        "value": "quarantine",
+        "label": "Remove their roles and alert"
+       },
+       {
+        "value": "alert",
+        "label": "Only alert"
+       }
+      ]
+     },
+     {
+      "key": "windowSeconds",
+      "label": "Count actions within (seconds)",
+      "type": "number",
+      "min": 10,
+      "max": 600
+     },
+     {
+      "key": "channelDeletes",
+      "label": "Channels deleted",
+      "type": "number",
+      "min": 0,
+      "max": 50,
+      "help": "0 turns this check off."
+     },
+     {
+      "key": "roleDeletes",
+      "label": "Roles deleted",
+      "type": "number",
+      "min": 0,
+      "max": 50,
+      "help": "0 turns this check off."
+     },
+     {
+      "key": "bans",
+      "label": "Members banned",
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "help": "0 turns this check off."
+     },
+     {
+      "key": "kicks",
+      "label": "Members kicked",
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "help": "0 turns this check off."
+     },
+     {
+      "key": "webhookCreates",
+      "label": "Webhooks created",
+      "type": "number",
+      "min": 0,
+      "max": 50,
+      "help": "0 turns this check off."
+     },
+     {
+      "key": "permissionGrants",
+      "label": "Dangerous permissions granted",
+      "type": "number",
+      "min": 0,
+      "max": 50,
+      "help": "0 turns this check off."
+     },
+     {
+      "key": "botAdds",
+      "label": "Bots added",
+      "type": "number",
+      "min": 0,
+      "max": 50,
+      "help": "0 turns this check off."
+     },
+     {
+      "key": "totalActions",
+      "label": "All of these together",
+      "type": "number",
+      "min": 0,
+      "max": 200,
+      "help": "0 turns this check off."
+     }
+    ],
+    "values": {
+     "enabled": false,
+     "action": "quarantine",
+     "windowSeconds": 60,
+     "channelDeletes": 3,
+     "roleDeletes": 3,
+     "bans": 5,
+     "kicks": 5,
+     "webhookCreates": 5,
+     "permissionGrants": 3,
+     "botAdds": 2,
+     "totalActions": 8
+    }
+   },
+   {
+    "id": "protection.verification",
+    "title": "Verification",
+    "description": "New members press a button, or solve a code, to get a role. Post the panel with /verify panel.",
+    "fields": [
+     {
+      "key": "enabled",
+      "label": "Verification on",
+      "type": "toggle"
+     },
+     {
+      "key": "mode",
+      "label": "Method",
+      "type": "select",
+      "options": [
+       {
+        "value": "button",
+        "label": "Press a button"
+       },
+       {
+        "value": "code",
+        "label": "Type a code from an image"
+       }
+      ]
+     },
+     {
+      "key": "roleId",
+      "label": "Role to give",
+      "type": "role",
+      "help": "Roles with moderation powers are refused."
+     },
+     {
+      "key": "channelId",
+      "label": "Panel channel",
+      "type": "channel"
+     },
+     {
+      "key": "message",
+      "label": "Panel text",
+      "type": "textarea"
+     },
+     {
+      "key": "attempts",
+      "label": "Wrong answers allowed",
+      "type": "number",
+      "min": 1,
+      "max": 10
+     },
+     {
+      "key": "expiryMinutes",
+      "label": "Code valid for (minutes)",
+      "type": "number",
+      "min": 1,
+      "max": 30
+     }
+    ],
+    "values": {
+     "enabled": false,
+     "mode": "button",
+     "roleId": "",
+     "channelId": "",
+     "message": "Press the button below to get access to the server.",
+     "attempts": 3,
+     "expiryMinutes": 5
+    }
+   }
+  ]
+ },
+ {
+  "id": "community",
+  "name": "Community",
+  "description": "Logs, welcome messages, automatic and self-chosen roles, invite tracking and personal voice rooms.",
+  "enabled": true,
+  "locked": false,
+  "settings": [
+   {
+    "id": "community.logs",
+    "title": "Logs",
+    "description": "Which channel receives each kind of log. Use channels that only staff can see.",
+    "fields": [
+     {
+      "key": "moderation",
+      "label": "Moderation log channel",
+      "type": "channel"
+     },
+     {
+      "key": "message",
+      "label": "Messages log channel",
+      "type": "channel"
+     },
+     {
+      "key": "member",
+      "label": "Members log channel",
+      "type": "channel"
+     },
+     {
+      "key": "role",
+      "label": "Roles log channel",
+      "type": "channel"
+     },
+     {
+      "key": "channel",
+      "label": "Channels log channel",
+      "type": "channel"
+     },
+     {
+      "key": "voice",
+      "label": "Voice log channel",
+      "type": "channel"
+     },
+     {
+      "key": "invite",
+      "label": "Invites log channel",
+      "type": "channel"
+     },
+     {
+      "key": "ticket",
+      "label": "Tickets log channel",
+      "type": "channel"
+     },
+     {
+      "key": "giveaway",
+      "label": "Giveaways log channel",
+      "type": "channel"
+     },
+     {
+      "key": "economy",
+      "label": "Economy log channel",
+      "type": "channel"
+     },
+     {
+      "key": "leveling",
+      "label": "Leveling log channel",
+      "type": "channel"
+     },
+     {
+      "key": "server",
+      "label": "Server changes log channel",
+      "type": "channel"
+     },
+     {
+      "key": "protection",
+      "label": "Protection log channel",
+      "type": "channel"
+     },
+     {
+      "key": "ignoredChannels",
+      "label": "Channels left out of message and voice logs",
+      "type": "channels",
+      "help": "Log channels are always left out."
+     }
+    ],
+    "values": {
+     "moderation": null,
+     "message": null,
+     "member": null,
+     "role": null,
+     "channel": null,
+     "voice": null,
+     "invite": null,
+     "ticket": null,
+     "giveaway": null,
+     "economy": null,
+     "leveling": null,
+     "server": null,
+     "protection": null,
+     "ignoredChannels": []
+    }
+   },
+   {
+    "id": "community.welcome",
+    "title": "Welcome messages",
+    "description": "Greets people when they join.",
+    "fields": [
+     {
+      "key": "channelId",
+      "label": "Welcome channel",
+      "type": "channel",
+      "help": "Leave empty to turn this off."
+     },
+     {
+      "key": "message",
+      "label": "Welcome message",
+      "type": "textarea",
+      "help": "You can use {user}, {username}, {server}, {membercount} and {inviter}.",
+      "max": 1500
+     },
+     {
+      "key": "embed",
+      "label": "Show the message in an embed",
+      "type": "toggle"
+     },
+     {
+      "key": "card",
+      "label": "Add an image card",
+      "type": "toggle"
+     },
+     {
+      "key": "dm",
+      "label": "Also send a direct message",
+      "type": "toggle"
+     },
+     {
+      "key": "dmMessage",
+      "label": "Direct message text",
+      "type": "textarea",
+      "help": "You can use {user}, {username}, {server}, {membercount} and {inviter}.",
+      "max": 1500
+     }
+    ],
+    "values": {
+     "channelId": null,
+     "message": "Welcome {user} to **{server}**! You are member number {membercount}.",
+     "embed": false,
+     "card": true,
+     "dm": false,
+     "dmMessage": "Welcome to {server}!"
+    }
+   },
+   {
+    "id": "community.leave",
+    "title": "Leave messages",
+    "description": "Says goodbye when someone leaves.",
+    "fields": [
+     {
+      "key": "channelId",
+      "label": "Leave channel",
+      "type": "channel",
+      "help": "Leave empty to turn this off."
+     },
+     {
+      "key": "message",
+      "label": "Leave message",
+      "type": "textarea",
+      "help": "You can use {user}, {username}, {server}, {membercount} and {inviter}.",
+      "max": 1500
+     },
+     {
+      "key": "embed",
+      "label": "Show the message in an embed",
+      "type": "toggle"
+     },
+     {
+      "key": "card",
+      "label": "Add an image card",
+      "type": "toggle"
+     }
+    ],
+    "values": {
+     "channelId": null,
+     "message": "**{username}** left {server}. We are now {membercount} members.",
+     "embed": false,
+     "card": true
+    }
+   },
+   {
+    "id": "community.autorole",
+    "title": "Automatic roles",
+    "description": "Roles given to everyone who joins.",
+    "fields": [
+     {
+      "key": "memberRoles",
+      "label": "Roles for new members",
+      "type": "roles",
+      "help": "Given once they accept the server rules. Roles with moderation permissions are skipped."
+     },
+     {
+      "key": "botRoles",
+      "label": "Roles for new bots",
+      "type": "roles",
+      "help": "Roles with moderation permissions are skipped."
+     }
+    ],
+    "values": {
+     "memberRoles": [],
+     "botRoles": []
+    }
+   },
+   {
+    "id": "community.autoroom",
+    "title": "Personal voice rooms",
+    "description": "Joining the hub channel creates a voice room that belongs to that person and disappears when empty.",
+    "fields": [
+     {
+      "key": "hubChannelId",
+      "label": "Hub voice channel",
+      "type": "voice",
+      "help": "Leave empty to turn this off."
+     },
+     {
+      "key": "categoryId",
+      "label": "Category for new rooms",
+      "type": "category",
+      "help": "Leave empty to use the category of the hub."
+     },
+     {
+      "key": "nameTemplate",
+      "label": "Room name",
+      "type": "text",
+      "help": "You can use {username} and {count}."
+     },
+     {
+      "key": "userLimit",
+      "label": "User limit",
+      "type": "number",
+      "help": "0 means no limit.",
+      "min": 0,
+      "max": 99
+     },
+     {
+      "key": "bitrate",
+      "label": "Bitrate in kbps",
+      "type": "number",
+      "help": "Lowered to what the server allows.",
+      "min": 8,
+      "max": 384
+     },
+     {
+      "key": "private",
+      "label": "Lock new rooms",
+      "type": "toggle",
+      "help": "The owner can unlock the room with a button."
+     }
+    ],
+    "values": {
+     "hubChannelId": null,
+     "categoryId": null,
+     "nameTemplate": "{username}'s room",
+     "userLimit": 0,
+     "bitrate": 64,
+     "private": false
+    }
+   }
+  ]
+ },
+ {
+  "id": "support",
+  "name": "Tickets",
+  "description": "Private tickets with forms, claims and transcripts.",
+  "enabled": true,
+  "locked": false,
+  "settings": [
+   {
+    "id": "support",
+    "title": "Tickets",
+    "description": "Limits, logs and what happens after a ticket is closed.",
+    "fields": [
+     {
+      "key": "logChannel",
+      "label": "Log channel",
+      "type": "channel",
+      "help": "Closed tickets and transcripts are posted here. Keep it private to staff."
+     },
+     {
+      "key": "maxOpenPerType",
+      "label": "Open tickets per member, per type",
+      "type": "number",
+      "min": 1,
+      "max": 5
+     },
+     {
+      "key": "autoCloseHours",
+      "label": "Close after hours without a message",
+      "type": "number",
+      "min": 0,
+      "max": 720,
+      "help": "0 turns this off."
+     },
+     {
+      "key": "deleteAfterMinutes",
+      "label": "Delete closed channels after minutes",
+      "type": "number",
+      "min": 0,
+      "max": 10080,
+      "help": "Staff can reopen until then. 0 keeps the channel until staff delete it."
+     },
+     {
+      "key": "closeOnLeave",
+      "label": "Close when the opener leaves the server",
+      "type": "toggle"
+     },
+     {
+      "key": "dmTranscript",
+      "label": "Send the opener a transcript by DM",
+      "type": "toggle"
+     },
+     {
+      "key": "transcriptDays",
+      "label": "Keep transcripts for days",
+      "type": "number",
+      "min": 1,
+      "max": 365
+     },
+     {
+      "key": "panelTitle",
+      "label": "Panel title",
+      "type": "text"
+     },
+     {
+      "key": "panelText",
+      "label": "Panel text",
+      "type": "textarea"
+     }
+    ],
+    "values": {
+     "logChannel": "",
+     "maxOpenPerType": 1,
+     "autoCloseHours": 0,
+     "deleteAfterMinutes": 60,
+     "closeOnLeave": true,
+     "dmTranscript": false,
+     "transcriptDays": 90,
+     "panelTitle": "Open a ticket",
+     "panelText": "Pick a button below. Only you and the staff team can see your ticket."
+    }
+   },
+   {
+    "id": "support.support",
+    "title": "Tickets: support",
+    "description": "Post the panel again after changing the button.",
+    "fields": [
+     {
+      "key": "enabled",
+      "label": "Accept these tickets",
+      "type": "toggle"
+     },
+     {
+      "key": "category",
+      "label": "Category for new tickets",
+      "type": "category"
+     },
+     {
+      "key": "staffRole",
+      "label": "Staff role",
+      "type": "role",
+      "help": "Can see and manage these tickets, along with anyone who has Manage Channels."
+     },
+     {
+      "key": "pingStaff",
+      "label": "Ping the staff role on a new ticket",
+      "type": "toggle"
+     },
+     {
+      "key": "welcome",
+      "label": "Welcome text",
+      "type": "textarea",
+      "help": "Placeholders: {user}, {server}, {number}."
+     },
+     {
+      "key": "buttonLabel",
+      "label": "Button label",
+      "type": "text"
+     },
+     {
+      "key": "buttonEmoji",
+      "label": "Button emoji",
+      "type": "text"
+     },
+     {
+      "key": "buttonColor",
+      "label": "Button colour",
+      "type": "select",
+      "options": [
+       {
+        "value": "blue",
+        "label": "Blue"
+       },
+       {
+        "value": "grey",
+        "label": "Grey"
+       },
+       {
+        "value": "green",
+        "label": "Green"
+       },
+       {
+        "value": "red",
+        "label": "Red"
+       }
+      ]
+     },
+     {
+      "key": "questions",
+      "label": "Form questions",
+      "type": "list",
+      "help": "Up to 5, one per line, 45 characters each. End one with (optional) to allow a blank answer. Leave empty for no form."
+     }
+    ],
+    "values": {
+     "enabled": false,
+     "category": "",
+     "staffRole": "",
+     "pingStaff": false,
+     "welcome": "Hello {user}! Our support team will be with you soon. Add screenshots or anything else that helps.",
+     "buttonLabel": "Get support",
+     "buttonEmoji": "🎫",
+     "buttonColor": "blue",
+     "questions": [
+      "What do you need help with?"
+     ]
+    }
+   },
+   {
+    "id": "support.staff",
+    "title": "Tickets: staff application",
+    "description": "Post the panel again after changing the button.",
+    "fields": [
+     {
+      "key": "enabled",
+      "label": "Accept these tickets",
+      "type": "toggle"
+     },
+     {
+      "key": "category",
+      "label": "Category for new tickets",
+      "type": "category"
+     },
+     {
+      "key": "staffRole",
+      "label": "Staff role",
+      "type": "role",
+      "help": "Can see and manage these tickets, along with anyone who has Manage Channels."
+     },
+     {
+      "key": "pingStaff",
+      "label": "Ping the staff role on a new ticket",
+      "type": "toggle"
+     },
+     {
+      "key": "welcome",
+      "label": "Welcome text",
+      "type": "textarea",
+      "help": "Placeholders: {user}, {server}, {number}."
+     },
+     {
+      "key": "buttonLabel",
+      "label": "Button label",
+      "type": "text"
+     },
+     {
+      "key": "buttonEmoji",
+      "label": "Button emoji",
+      "type": "text"
+     },
+     {
+      "key": "buttonColor",
+      "label": "Button colour",
+      "type": "select",
+      "options": [
+       {
+        "value": "blue",
+        "label": "Blue"
+       },
+       {
+        "value": "grey",
+        "label": "Grey"
+       },
+       {
+        "value": "green",
+        "label": "Green"
+       },
+       {
+        "value": "red",
+        "label": "Red"
+       }
+      ]
+     },
+     {
+      "key": "questions",
+      "label": "Form questions",
+      "type": "list",
+      "help": "Up to 5, one per line, 45 characters each. End one with (optional) to allow a blank answer. Leave empty for no form."
+     }
+    ],
+    "values": {
+     "enabled": false,
+     "category": "",
+     "staffRole": "",
+     "pingStaff": false,
+     "welcome": "Hello {user}! Thanks for applying. The team will read your answers and reply here.",
+     "buttonLabel": "Apply for staff",
+     "buttonEmoji": "📋",
+     "buttonColor": "green",
+     "questions": [
+      "Why do you want to be staff?",
+      "What experience do you have?",
+      "How active are you?",
+      "What would you improve on the server?",
+      "Any other information? (optional)"
+     ]
+    }
+   },
+   {
+    "id": "support.bug",
+    "title": "Tickets: bug report",
+    "description": "Post the panel again after changing the button.",
+    "fields": [
+     {
+      "key": "enabled",
+      "label": "Accept these tickets",
+      "type": "toggle"
+     },
+     {
+      "key": "category",
+      "label": "Category for new tickets",
+      "type": "category"
+     },
+     {
+      "key": "staffRole",
+      "label": "Staff role",
+      "type": "role",
+      "help": "Can see and manage these tickets, along with anyone who has Manage Channels."
+     },
+     {
+      "key": "pingStaff",
+      "label": "Ping the staff role on a new ticket",
+      "type": "toggle"
+     },
+     {
+      "key": "welcome",
+      "label": "Welcome text",
+      "type": "textarea",
+      "help": "Placeholders: {user}, {server}, {number}."
+     },
+     {
+      "key": "buttonLabel",
+      "label": "Button label",
+      "type": "text"
+     },
+     {
+      "key": "buttonEmoji",
+      "label": "Button emoji",
+      "type": "text"
+     },
+     {
+      "key": "buttonColor",
+      "label": "Button colour",
+      "type": "select",
+      "options": [
+       {
+        "value": "blue",
+        "label": "Blue"
+       },
+       {
+        "value": "grey",
+        "label": "Grey"
+       },
+       {
+        "value": "green",
+        "label": "Green"
+       },
+       {
+        "value": "red",
+        "label": "Red"
+       }
+      ]
+     },
+     {
+      "key": "questions",
+      "label": "Form questions",
+      "type": "list",
+      "help": "Up to 5, one per line, 45 characters each. End one with (optional) to allow a blank answer. Leave empty for no form."
+     }
+    ],
+    "values": {
+     "enabled": false,
+     "category": "",
+     "staffRole": "",
+     "pingStaff": false,
+     "welcome": "Hello {user}! Thanks for the report. Add screenshots or logs here if you have them.",
+     "buttonLabel": "Report a bug",
+     "buttonEmoji": "🐛",
+     "buttonColor": "red",
+     "questions": [
+      "What happened?",
+      "Steps to reproduce",
+      "What should have happened?",
+      "How severe is it? (optional)"
+     ]
+    }
+   },
+   {
+    "id": "support.reports",
+    "title": "Tickets: user report",
+    "description": "Post the panel again after changing the button.",
+    "fields": [
+     {
+      "key": "enabled",
+      "label": "Accept these tickets",
+      "type": "toggle"
+     },
+     {
+      "key": "category",
+      "label": "Category for new tickets",
+      "type": "category"
+     },
+     {
+      "key": "staffRole",
+      "label": "Staff role",
+      "type": "role",
+      "help": "Can see and manage these tickets, along with anyone who has Manage Channels."
+     },
+     {
+      "key": "pingStaff",
+      "label": "Ping the staff role on a new ticket",
+      "type": "toggle"
+     },
+     {
+      "key": "welcome",
+      "label": "Welcome text",
+      "type": "textarea",
+      "help": "Placeholders: {user}, {server}, {number}."
+     },
+     {
+      "key": "buttonLabel",
+      "label": "Button label",
+      "type": "text"
+     },
+     {
+      "key": "buttonEmoji",
+      "label": "Button emoji",
+      "type": "text"
+     },
+     {
+      "key": "buttonColor",
+      "label": "Button colour",
+      "type": "select",
+      "options": [
+       {
+        "value": "blue",
+        "label": "Blue"
+       },
+       {
+        "value": "grey",
+        "label": "Grey"
+       },
+       {
+        "value": "green",
+        "label": "Green"
+       },
+       {
+        "value": "red",
+        "label": "Red"
+       }
+      ]
+     },
+     {
+      "key": "questions",
+      "label": "Form questions",
+      "type": "list",
+      "help": "Up to 5, one per line, 45 characters each. End one with (optional) to allow a blank answer. Leave empty for no form."
+     }
+    ],
+    "values": {
+     "enabled": false,
+     "category": "",
+     "staffRole": "",
+     "pingStaff": false,
+     "welcome": "Hello {user}! Your report is private to you and the staff team. Add screenshots here if you have them.",
+     "buttonLabel": "Report a user",
+     "buttonEmoji": "⚠️",
+     "buttonColor": "red",
+     "questions": [
+      "Reported user (name or ID)",
+      "Reason for the report",
+      "Evidence, such as links (optional)",
+      "Time of the incident (optional)",
+      "Additional details (optional)"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "economy",
+  "name": "Economy",
+  "description": "Play money with jobs, property, banking, a lottery and betting games.",
+  "enabled": true,
+  "locked": false,
+  "settings": [
+   {
+    "id": "economy",
+    "title": "Economy",
+    "description": "Play money, betting, lottery and tax giveaways.",
+    "fields": [
+     {
+      "key": "currencySymbol",
+      "label": "Currency symbol",
+      "type": "text"
+     },
+     {
+      "key": "dailyAmount",
+      "label": "Daily check-in reward",
+      "type": "number",
+      "min": 1,
+      "max": 1000000,
+      "help": "Before the streak bonus."
+     },
+     {
+      "key": "gambling",
+      "label": "Allow betting games and the lottery",
+      "type": "toggle"
+     },
+     {
+      "key": "maxBet",
+      "label": "Highest bet",
+      "type": "number",
+      "min": 0,
+      "max": 1000000000000,
+      "help": "0 means no limit."
+     },
+     {
+      "key": "stealing",
+      "label": "Allow stealing",
+      "type": "toggle"
+     },
+     {
+      "key": "fullTaxes",
+      "label": "Tax rent, thefts, bets and lottery wins",
+      "type": "toggle",
+      "help": "Off by default, as in v2, which never charged these. Salaries and payments are always taxed."
+     },
+     {
+      "key": "lotteryChannelId",
+      "label": "Lottery results channel",
+      "type": "channel"
+     },
+     {
+      "key": "taxChannelId",
+      "label": "Tax giveaway channel",
+      "type": "channel"
+     },
+     {
+      "key": "taxAutoStart",
+      "label": "Start tax giveaways automatically",
+      "type": "toggle",
+      "help": "Otherwise a manager starts them with /economy tax trigger."
+     },
+     {
+      "key": "taxDrawSeconds",
+      "label": "Tax giveaway length in seconds",
+      "type": "number",
+      "min": 30,
+      "max": 86400
+     }
+    ],
+    "values": {
+     "currencySymbol": "$",
+     "dailyAmount": 50,
+     "gambling": true,
+     "maxBet": 0,
+     "stealing": true,
+     "fullTaxes": false,
+     "lotteryChannelId": null,
+     "taxChannelId": null,
+     "taxAutoStart": false,
+     "taxDrawSeconds": 3600
+    }
+   }
+  ]
+ },
+ {
+  "id": "engagement",
+  "name": "Engagement",
+  "description": "Levels, giveaways, polls, suggestions, birthdays and a starboard.",
+  "enabled": true,
+  "locked": false,
+  "settings": [
+   {
+    "id": "engagement.leveling",
+    "title": "Leveling",
+    "description": "XP for chatting and talking, level-up messages and exceptions.",
+    "fields": [
+     {
+      "key": "enabled",
+      "label": "Members earn XP",
+      "type": "toggle"
+     },
+     {
+      "key": "messageXp",
+      "label": "XP per message",
+      "type": "number",
+      "min": 0,
+      "max": 1000
+     },
+     {
+      "key": "cooldownSeconds",
+      "label": "Seconds between messages that count",
+      "type": "number",
+      "min": 5,
+      "max": 86400
+     },
+     {
+      "key": "voiceXp",
+      "label": "XP per minute in voice",
+      "type": "number",
+      "min": 0,
+      "max": 1000,
+      "help": "Not earned alone, deafened or in the AFK channel."
+     },
+     {
+      "key": "multiplier",
+      "label": "Server XP multiplier",
+      "type": "number",
+      "min": 0.1,
+      "max": 10
+     },
+     {
+      "key": "announce",
+      "label": "Level-up message",
+      "type": "select",
+      "options": [
+       {
+        "value": "off",
+        "label": "Off"
+       },
+       {
+        "value": "current",
+        "label": "Where the member is chatting"
+       },
+       {
+        "value": "channel",
+        "label": "In the channel below"
+       }
+      ]
+     },
+     {
+      "key": "announceChannel",
+      "label": "Level-up channel",
+      "type": "channel"
+     },
+     {
+      "key": "message",
+      "label": "Level-up text",
+      "type": "textarea",
+      "help": "You can use {user}, {username}, {level} and {server}."
+     },
+     {
+      "key": "stackRewards",
+      "label": "Keep earlier reward roles",
+      "type": "toggle",
+      "help": "Off: members only keep the role of their highest reward level."
+     },
+     {
+      "key": "noXpChannels",
+      "label": "Channels without XP",
+      "type": "channels"
+     },
+     {
+      "key": "noXpRoles",
+      "label": "Roles without XP",
+      "type": "roles"
+     }
+    ],
+    "values": {
+     "enabled": true,
+     "messageXp": 15,
+     "cooldownSeconds": 60,
+     "voiceXp": 5,
+     "multiplier": 1,
+     "announce": "off",
+     "announceChannel": "",
+     "message": "{user} reached **level {level}**!",
+     "stackRewards": true,
+     "noXpChannels": [],
+     "noXpRoles": []
+    }
+   },
+   {
+    "id": "engagement.giveaways",
+    "title": "Giveaways",
+    "description": "Options shared by every giveaway in the server.",
+    "fields": [
+     {
+      "key": "pingRole",
+      "label": "Role to ping for new giveaways",
+      "type": "role"
+     }
+    ],
+    "values": {
+     "pingRole": ""
+    }
+   },
+   {
+    "id": "engagement.suggestions",
+    "title": "Suggestions",
+    "description": "Where member suggestions are posted.",
+    "fields": [
+     {
+      "key": "channel",
+      "label": "Suggestion channel",
+      "type": "channel"
+     }
+    ],
+    "values": {
+     "channel": ""
+    }
+   },
+   {
+    "id": "engagement.birthdays",
+    "title": "Birthdays",
+    "description": "A daily announcement and an optional role for the day.",
+    "fields": [
+     {
+      "key": "channel",
+      "label": "Announcement channel",
+      "type": "channel"
+     },
+     {
+      "key": "role",
+      "label": "Birthday role",
+      "type": "role",
+      "help": "Given for 24 hours. It must not have moderation permissions."
+     },
+     {
+      "key": "timeZone",
+      "label": "Time zone",
+      "type": "text",
+      "help": "For example Europe/Copenhagen or America/New_York."
+     },
+     {
+      "key": "hour",
+      "label": "Hour to announce (0-23)",
+      "type": "number",
+      "min": 0,
+      "max": 23
+     },
+     {
+      "key": "message",
+      "label": "Announcement text",
+      "type": "textarea",
+      "help": "You can use {users} and {server}."
+     }
+    ],
+    "values": {
+     "channel": "",
+     "role": "",
+     "timeZone": "UTC",
+     "hour": 9,
+     "message": "Happy birthday {users}!"
+    }
+   },
+   {
+    "id": "engagement.starboard",
+    "title": "Starboard",
+    "description": "Reposts messages that members react to with a star.",
+    "fields": [
+     {
+      "key": "enabled",
+      "label": "Starboard on",
+      "type": "toggle"
+     },
+     {
+      "key": "channel",
+      "label": "Starboard channel",
+      "type": "channel"
+     },
+     {
+      "key": "emoji",
+      "label": "Emoji",
+      "type": "text"
+     },
+     {
+      "key": "threshold",
+      "label": "Reactions needed",
+      "type": "number",
+      "min": 1,
+      "max": 100
+     },
+     {
+      "key": "ignoredChannels",
+      "label": "Channels to leave out",
+      "type": "channels"
+     }
+    ],
+    "values": {
+     "enabled": false,
+     "channel": "",
+     "emoji": "⭐",
+     "threshold": 3,
+     "ignoredChannels": []
+    }
+   }
+  ]
+ },
+ {
+  "id": "music",
+  "name": "Music",
+  "description": "Plays music in voice channels, with a queue, DJ mode and a music channel.",
+  "enabled": true,
+  "locked": false,
+  "settings": [
+   {
+    "id": "music",
+    "title": "Music",
+    "description": "Who controls the player, how long the queue may get, and when I leave.",
+    "fields": [
+     {
+      "key": "musicChannelId",
+      "label": "Music channel",
+      "type": "channel",
+      "help": "Members type a song name here and I play it, no prefix needed."
+     },
+     {
+      "key": "djRoleId",
+      "label": "DJ role",
+      "type": "role",
+      "help": "When set, only this role and server managers control the player while others are listening."
+     },
+     {
+      "key": "voteSkipPercent",
+      "label": "Skip vote (%)",
+      "type": "number",
+      "min": 0,
+      "max": 99,
+      "help": "More than this share of listeners must vote to skip."
+     },
+     {
+      "key": "defaultVolume",
+      "label": "Starting volume (%)",
+      "type": "number",
+      "min": 1,
+      "max": 150
+     },
+     {
+      "key": "maxQueue",
+      "label": "Longest queue",
+      "type": "number",
+      "min": 1,
+      "max": 1000
+     },
+     {
+      "key": "maxPerUser",
+      "label": "Queued tracks per member",
+      "type": "number",
+      "min": 1,
+      "max": 1000
+     },
+     {
+      "key": "leaveEmptySeconds",
+      "label": "Leave an empty channel after (seconds)",
+      "type": "number",
+      "min": 0,
+      "max": 3600
+     },
+     {
+      "key": "leaveIdleSeconds",
+      "label": "Leave after the queue ends (seconds)",
+      "type": "number",
+      "min": 0,
+      "max": 3600
+     },
+     {
+      "key": "djMode",
+      "label": "DJ mode",
+      "type": "toggle",
+      "help": "Keeps adding similar tracks when the queue runs out."
+     },
+     {
+      "key": "djProfile",
+      "label": "DJ mode profile",
+      "type": "select",
+      "options": [
+       {
+        "value": "default",
+        "label": "Default"
+       },
+       {
+        "value": "gaming",
+        "label": "Gaming"
+       },
+       {
+        "value": "chill",
+        "label": "Chill"
+       },
+       {
+        "value": "party",
+        "label": "Party"
+       },
+       {
+        "value": "focus",
+        "label": "Focus"
+       },
+       {
+        "value": "edm",
+        "label": "EDM"
+       },
+       {
+        "value": "lofi",
+        "label": "Lofi"
+       }
+      ]
+     }
+    ],
+    "values": {
+     "musicChannelId": null,
+     "djRoleId": null,
+     "voteSkipPercent": 50,
+     "defaultVolume": 100,
+     "maxQueue": 500,
+     "maxPerUser": 100,
+     "leaveEmptySeconds": 120,
+     "leaveIdleSeconds": 300,
+     "djMode": false,
+     "djProfile": "default"
+    }
+   }
+  ]
+ },
+ {
+  "id": "ai",
+  "name": "AI",
+  "description": "AI chat and text to speech.",
+  "enabled": true,
+  "locked": false,
+  "settings": [
+   {
+    "id": "ai",
+    "title": "AI",
+    "description": "The AI chat channel, its tone and a daily limit.",
+    "fields": [
+     {
+      "key": "channel",
+      "label": "AI chat channel",
+      "type": "channel",
+      "help": "The bot answers every message here. Messages are sent to the AI provider the bot owner set up."
+     },
+     {
+      "key": "personality",
+      "label": "Personality",
+      "type": "textarea",
+      "help": "Tone and style, up to 500 characters. It can't change the safety rules."
+     },
+     {
+      "key": "dailyLimit",
+      "label": "AI requests per day for the whole server",
+      "type": "number",
+      "min": 1,
+      "max": 2000
+     }
+    ],
+    "values": {
+     "channel": "",
+     "personality": "",
+     "dailyLimit": 200
+    }
+   }
+  ]
+ },
+ {
+  "id": "compat",
+  "name": "Old command names",
+  "description": "Lets v2 prefix commands keep working.",
+  "enabled": true,
+  "locked": false,
+  "settings": []
+ }
+]

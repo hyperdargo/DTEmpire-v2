@@ -1,0 +1,134 @@
+---
+import '../styles/page.css';
+import Base from '../layouts/Base.astro';
+import Cmd from '../components/Cmd.astro';
+import PrefixKeys from '../components/PrefixKeys.astro';
+import { LINKS } from '../site.ts';
+const toc = [['start', 'Getting started'], ['typing', 'Slash or prefix'], ['permissions', 'Permissions'], ['moderation', 'Moderation'], ['protection', 'Protection'], ['tickets', 'Tickets'], ['community', 'Welcome and roles'], ['levels', 'Levels and giveaways'], ['economy', 'Economy'], ['music', 'Music'], ['self-hosting', 'Self-hosting'], ['help', 'When something fails']] as const;
+const env = [
+  ['BOT_TOKEN', 'Required', 'The bot token from the Discord Developer Portal.'],
+  ['CLIENT_ID', 'Required', 'The application ID from the same place.'],
+  ['OWNER_IDS', 'Optional', 'Discord user IDs with owner access, separated by commas.'],
+  ['BOT_PREFIX', '^', 'Prefix for typed commands. Each server can choose its own.'],
+  ['DATA_DIR', './data', 'Folder for the SQLite database. Back this folder up.'],
+  ['LOG_LEVEL', 'info', 'How much is written to the log.'],
+  ['DEV_GUILD_ID', 'Optional', 'Registers slash commands in one test server at once, instead of everywhere.'],
+  ['SUPPORT_SERVER_URL', 'Optional', 'Link shown when people ask for help.'],
+  ['WEB_ENABLED', 'false', 'Set to true to run this website and the dashboard from the bot.'],
+  ['WEB_HOST, WEB_PORT', '0.0.0.0, 3000', 'Where the website listens.'],
+  ['PUBLIC_URL', 'http://localhost:3000', 'The address people open. Sign-in fails when it is wrong.'],
+  ['TRUST_PROXY', 'false', 'Set to true only behind a reverse proxy such as nginx or Cloudflare.'],
+  ['DISCORD_CLIENT_SECRET', 'With the website', 'Needed for Discord sign-in.'],
+  ['SESSION_SECRET', 'With the website', 'At least 32 random characters. Changing it signs everyone out.'],
+  ['LAVALINK_HOST, LAVALINK_PORT, LAVALINK_PASSWORD, LAVALINK_SECURE', 'Optional', 'Your Lavalink server. Music is off without it. LAVALINK_SECURE only works with port 443.'],
+  ['AI_API_URL, AI_API_KEY, AI_MODEL', 'Optional', 'Any OpenAI-compatible service. AI chat is off without it.'],
+  ['TTS_API_URL, AI_TTS_MODEL', 'Optional', 'A speech service of your own, or a speech model on the AI service. Text to speech is off without one of them.'],
+  ['YOUTUBE_API_KEY, TWITCH_CLIENT_ID, TWITCH_CLIENT_SECRET', 'Optional', 'For YouTube upload and Twitch live notifications.'],
+] as const;
+---
+<Base title="Docs: set up DTEmpire Bot, step by step" description="How to add DTEmpire Bot, choose slash or prefix commands, set permissions, and configure moderation, protection, tickets, economy, music and self-hosting." path="/docs">
+  <header class="wrap page-head"><h1>Set up the bot</h1><p class="lead">Start with the first three sections. After that, read only about the features you want.</p><div class="actions"><PrefixKeys legend="Show commands with" /></div></header>
+  <div class="wrap with-toc">
+    <nav class="toc" aria-labelledby="toc-h"><h2 id="toc-h">On this page</h2><ul class="toc-list">{toc.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}</ul></nav>
+    <div class="prose">
+      <section id="start"><h2>Getting started</h2>
+        <ol>
+          <li><a href={LINKS.invite}>Add the bot</a> to your server. You need the Manage Server permission there.</li>
+          <li>In Discord, open Server Settings, then Roles, and drag the bot’s role above every role it should give, remove or moderate.</li>
+          <li>Open the <a href="/dashboard">dashboard</a> and pick your server, or type <Cmd text="settings modules list" /> to see which groups of commands are on.</li>
+          <li>Type <Cmd text="help" /> for the full list, or <Cmd slash="help command:ban" caret="help ban" /> to read about one command.</li>
+        </ol>
+      </section>
+
+      <section id="typing"><h2>Slash or prefix</h2>
+        <p>Most commands work in two ways. Slash commands show each option as you type. Prefix commands are faster once you know the order.</p>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Comparison of slash and prefix commands"><table><thead><tr><th scope="col">Way</th><th scope="col">Example</th></tr></thead><tbody><tr><th scope="row">Slash</th><td><strong>/timeout user:@Kiran duration:10m reason:insults</strong></td></tr><tr><th scope="row">Prefix</th><td><strong>^timeout @Kiran 10m insults</strong></td></tr></tbody></table></div>
+        <p>Durations look like <strong>30m</strong>, <strong>2h</strong> or <strong>7d</strong>. The order of words after a prefix command is the order shown on the <a href="/commands">commands page</a>. Many commands also have short names that only work with the prefix, such as <strong>^p</strong> for play.</p>
+        <p>To use another prefix, type <Cmd slash="settings prefix set prefix:!" caret="settings prefix set !" />.</p>
+      </section>
+
+      <section id="permissions"><h2>Permissions</h2>
+        <p>The bot does not need Administrator. It checks three things before it acts:</p>
+        <ul><li>You hold the Discord permission that the command needs.</li><li>Your top role is above the person or role you are changing.</li><li>The bot’s own top role is above it too.</li></ul>
+        <p>Where the bot gives out roles by itself, such as level rewards, role panels and join roles, it refuses roles with moderation powers.</p>
+        <p>To switch off a whole group, type <Cmd slash="settings modules disable module:music" caret="settings modules disable music" />. To switch off one command, type <Cmd slash="settings commands disable command:play" caret="settings commands disable play" />.</p>
+        <p>The dashboard is open to the server owner and to members with Administrator or Manage Server.</p>
+      </section>
+
+      <section id="moderation"><h2>Moderation</h2>
+        <p><Cmd text="warn" />, <Cmd text="timeout" />, <Cmd text="kick" />, <Cmd text="softban" /> and <Cmd text="ban" /> each create a numbered case. A ban can end by itself: <Cmd slash="ban user:@Kiran duration:7d reason:raiding" caret="ban @Kiran 7d raiding" />.</p>
+        <ul>
+          <li><Cmd slash="case view number:12" caret="case view 12" /> shows one case. <Cmd text="case list" /> shows the latest.</li>
+          <li><Cmd slash="modsettings escalation action:timeout warnings:3 duration:1h" caret="modsettings escalation timeout 3 1h" /> times people out automatically at three active warnings.</li>
+          <li><Cmd slash="appeals setup channel:#appeals" caret="appeals setup #appeals" /> adds an Appeal button to ban and timeout messages. Appeals are off until you do this.</li>
+          <li><Cmd slash="cleanup count:50" caret="cleanup 50" /> deletes recent messages. <Cmd text="lock" /> and <Cmd text="slowmode" /> calm a channel down.</li>
+        </ul>
+      </section>
+
+      <section id="protection"><h2>Protection</h2>
+        <p>Everything in this group is off until you turn it on.</p>
+        <h3>Automod</h3>
+        <p>Rules cover blocked words, invites, links, mass mentions, spam, repeated messages and capitals. Turn one on with <Cmd slash="automod enable rule:invites" caret="automod enable invites" />, then choose what happens with <Cmd text="automod action" />. Members with Manage Messages are exempt, and so are roles and channels you add with <Cmd text="automod exempt role" /> or <Cmd text="automod exempt channel" />.</p>
+        <h3>Anti-raid</h3>
+        <p><Cmd text="antiraid enable" /> watches for many joins in a short time and handles new members until raid mode ends. <Cmd text="antiraid start" /> does it by hand.</p>
+        <h3>Anti-nuke</h3>
+        <p>Anti-nuke acts when one account deletes channels or roles, bans people or creates webhooks too quickly. It removes that account’s dangerous roles and messages the server owner. Only the server owner can use <Cmd text="antinuke enable" />, change its limits or undo it with <Cmd text="antinuke restore" />.</p>
+        <h3>Verification</h3>
+        <p><Cmd slash="verify setup role:@Member channel:#verify" caret="verify setup @Member #verify" /> posts a panel. New members press a button, or type a code from an image, and get the role.</p>
+      </section>
+
+      <section id="tickets"><h2>Tickets</h2>
+        <ol>
+          <li>Turn on a type and choose who answers: <Cmd slash="ticket setup type:support staff_role:@Helpers" caret="ticket setup support @Helpers" />.</li>
+          <li>Post the buttons with <Cmd text="ticket panel" />.</li>
+          <li>Choose a private channel for closed tickets with <Cmd slash="ticket logs channel:#ticket-log" caret="ticket logs #ticket-log" />.</li>
+        </ol>
+        <p>There are four types: support, staff applications, bug reports and user reports. Each has its own staff role, questions and button in the dashboard. By default a closed ticket’s channel is deleted after 60 minutes and its transcript is kept for 90 days. You can change both.</p>
+      </section>
+
+      <section id="community"><h2>Welcome and roles</h2>
+        <ul>
+          <li><Cmd slash="welcome setup channel:#welcome" caret="welcome setup #welcome" /> greets new members. <Cmd text="welcome test" /> shows a preview.</li>
+          <li><Cmd slash="autorole add role:@Member" caret="autorole add @Member" /> gives a role to everyone who joins.</li>
+          <li><Cmd text="reactionrole create" /> posts a panel where members pick their own roles.</li>
+          <li><Cmd text="logs set" /> sends server events to a channel. Logs can contain deleted messages, so use a channel only staff can see.</li>
+          <li><Cmd text="autoroom" /> gives people a voice room of their own when they join one channel.</li>
+        </ul>
+      </section>
+
+      <section id="levels"><h2>Levels and giveaways</h2>
+        <p>Members earn XP for messages, at most once a minute by default, and for voice time while someone else is listening. Level-up messages are off by default. Choose where they go with <Cmd text="level announce" />, and give roles with <Cmd slash="level reward add level:10 role:@Regular" caret="level reward add 10 @Regular" />.</p>
+        <p>Start a giveaway with <Cmd slash="giveaway create duration:2d winners:1 prize:Steam key" caret="giveaway create 2d 1 Steam key" />. You can require a role or a level to enter.</p>
+      </section>
+
+      <section id="economy"><h2>Economy</h2>
+        <p>The money is pretend. It cannot be bought, sold or exchanged for anything of value. Each server has its own balances.</p>
+        <p>Begin with <Cmd text="economy daily" /> and <Cmd text="economy jobs" />, then <Cmd text="economy work" />. Later there are properties, fixed deposits, loans and a lottery. <Cmd text="economy help" /> explains the rules.</p>
+        <p>Betting and stealing are on by default. You can turn off either one, or set the largest bet, under Economy in the dashboard.</p>
+      </section>
+
+      <section id="music"><h2>Music</h2>
+        <p>Join a voice channel and type <Cmd slash="play query:resham firiri" caret="play resham firiri" />. <Cmd text="queue" /> shows what is next. <Cmd text="skip" /> starts a vote when others are listening. With a DJ role set, its members control the player directly.</p>
+        <p>In a channel chosen with <Cmd text="setmusicchannel set" />, people type only the song name.</p>
+      </section>
+
+      <section id="self-hosting"><h2>Self-hosting</h2>
+        <p>The bot is <a href={LINKS.source}>open source</a>. You need Node.js 22 or newer and your own application in the Discord Developer Portal, with the Server Members and Message Content intents switched on.</p>
+        <pre tabindex="0"><code>{`npm ci\ncp .env.example .env\n# fill in BOT_TOKEN and CLIENT_ID in .env\nnpm run build\nnpm start`}</code></pre>
+        <p>For the website and dashboard, also run <code>npm ci --prefix web</code> and <code>npm run build:web</code>, set the website variables below, and add <code>PUBLIC_URL</code> followed by <code>/auth/callback</code> as a redirect in the Developer Portal.</p>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Environment variables"><table class="env stack"><thead><tr><th scope="col">Variable</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody>{env.map(([name, value, text]) => <tr><th scope="row">{name.split(', ').map((n) => <code>{n}</code>)}</th><td data-label="Default">{value}</td><td>{text}</td></tr>)}</tbody></table></div>
+        <p class="note">Keep <code>.env</code> private. Anyone with the bot token controls the bot. If it leaks, reset it in the Developer Portal at once.</p>
+      </section>
+
+      <section id="help"><h2>When something fails</h2>
+        <ul>
+          <li><strong>“Move my role above it first.”</strong> Drag the bot’s role higher in Server Settings, Roles.</li>
+          <li><strong>No answer at all.</strong> Look at the <a href="/status">status page</a>, then check that the bot can see and write in the channel.</li>
+          <li><strong>A command is missing.</strong> Its group may be off. Type <Cmd text="settings modules list" />.</li>
+          <li><strong>Still stuck?</strong> Ask in the <a href={LINKS.support}>support server</a>.</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</Base>
+<style is:global>.env th code { display: block; } .env th { min-width: 15rem; } .env td:last-child { min-width: 16rem; } .page-head .actions { margin-top: 1.5rem; }</style>

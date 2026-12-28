@@ -1,0 +1,10 @@
+---
+/** One message. Without `name` it is the bot speaking. */
+interface Props { name?: string; face?: 'a' | 'b' | 'c' | 'd'; class?: string }
+const { name, face = 'a' } = Astro.props;
+---
+<div class:list={['msg', Astro.props.class]}>
+  <span class:list={['face', `face-${face}`]} aria-hidden="true">{name ? name[0] : <img src="/img/mark.webp" width="40" height="40" alt="">}</span>
+  <div class="who"><slot name="via" />{name ?? <>DTEmpire <span class="app">App</span></>}</div>
+  <div class="said"><slot /></div>
+</div>

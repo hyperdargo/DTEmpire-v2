@@ -1,0 +1,38 @@
+.finder { position: sticky; top: 0; z-index: var(--z-head); background: var(--bg); border-bottom: 1px solid var(--line); }
+.finder .wrap { display: flex; flex-wrap: wrap; align-items: end; gap: var(--s3) var(--s6); padding-block: var(--s3); }
+.finder label { font-weight: 600; }
+.find-box { flex: 1 1 18rem; display: grid; gap: .3rem; }
+.find-in { position: relative; }
+.find-in .icon { position: absolute; left: .9rem; top: 50%; translate: 0 -50%; color: var(--soft); pointer-events: none; }
+.finder input[type='search'], .finder select { width: 100%; min-height: 2.75rem; padding: .3rem .9rem .1rem; border: 1px solid var(--control); border-radius: var(--r-md); background: var(--surface); }
+.finder input[type='search'] { padding-left: 2.8rem; }
+.finder select { min-width: 12rem; }
+.cat-box { display: grid; gap: .3rem; }
+.finder .keys { min-height: 2.75rem; padding-bottom: .25rem; }
+.found { padding-top: var(--s6); color: var(--soft); min-height: 3rem; }
+.cat { padding-block: var(--s8) var(--s8); scroll-margin-top: 7rem; }
+.cat > h2 { font-size: clamp(1.625rem, 1.4rem + 1vw, 2.25rem); }
+.cat > p { margin-top: var(--s2); color: var(--soft); }
+.cmds { margin-top: var(--s6); }
+.cmds > li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s2) clamp(1.5rem, 4vw, 4rem); padding-block: 1.1rem .95rem; border-top: 1px solid var(--line); scroll-margin-top: 8rem; }
+.cmds h3 { font: 700 var(--t-md)/1.5 var(--body); font-stretch: normal; }
+.cmds .args { font-weight: 400; color: var(--soft); }
+.meta { display: flex; flex-wrap: wrap; gap: 0 var(--s4); color: var(--soft); font-size: var(--t-sm); }
+.cmds details { grid-column: 1 / -1; }
+.cmds summary { display: inline-flex; align-items: center; gap: .4rem; min-height: 2.75rem; padding-right: .75rem; font-weight: 600; list-style: none; }
+.cmds summary::-webkit-details-marker { display: none; }
+.cmds summary .icon { transition: rotate var(--fast); }
+.cmds details[open] summary .icon { rotate: 180deg; }
+.cmds summary:hover { color: var(--act-hover); }
+.subs { padding: .35rem 1rem; border-radius: var(--r-md); background: var(--surface); }
+.subs li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: .1rem clamp(1.5rem, 4vw, 4rem); padding-block: .7rem .55rem; }
+.subs li + li { border-top: 1px solid var(--line); }
+.none { padding-block: var(--s12) var(--section); }
+.none > * + * { margin-top: var(--s4); }
+.commands-end { height: var(--s12); }
+@media (max-width: 56rem) {
+  .cmds > li, .subs li { grid-template-columns: minmax(0, 1fr); }
+  .finder { position: static; }
+  .cat, .cmds > li { scroll-margin-top: 1rem; }
+  .cat-box { flex: 1 1 10rem; }
+}

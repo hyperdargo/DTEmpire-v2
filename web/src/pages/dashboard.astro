@@ -1,0 +1,13 @@
+---
+import '../styles/page.css';
+import '../styles/dashboard.css';
+import '../styles/fields.css';
+import Base from '../layouts/Base.astro';
+---
+<Base title="Dashboard: manage DTEmpire Bot in your servers" description="Sign in with Discord to change DTEmpire Bot settings, switch features on or off, and read moderation cases and the audit log of your servers." path="/dashboard" noindex>
+  <div class="wrap dashboard" id="app">
+    <div class="skeleton"><span class="sr">Loading the dashboard</span><span></span><span></span><span></span></div>
+    <noscript><div class="message"><h1>The dashboard needs JavaScript</h1><p>Turn it on for this site, or change every setting with commands instead.</p><a class="btn btn-act" href="/commands">See all commands</a></div></noscript>
+  </div>
+  <script>import '../scripts/dashboard.ts';</script>
+</Base>

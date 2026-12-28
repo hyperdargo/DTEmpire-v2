@@ -1,0 +1,10 @@
+---
+/** Radio pair that switches every <Cmd> on the page through CSS. Use once per page. */
+interface Props { legend?: string }
+const { legend = 'Type commands with' } = Astro.props;
+---
+<fieldset class="keys">
+  <legend>{legend}</legend>
+  <label class="key"><input type="radio" name="prefix" id="prefix-slash" value="slash" checked autocomplete="off"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 21 16 3" /></svg></span><span class="sr">Slash commands</span></label>
+  <label class="key"><input type="radio" name="prefix" id="prefix-caret" value="caret" autocomplete="off"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m4.5 15.5 7.5-8 7.5 8" /></svg></span><span class="sr">Caret prefix</span></label>
+</fieldset>

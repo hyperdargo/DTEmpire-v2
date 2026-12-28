@@ -1,0 +1,8 @@
+---
+/** `/name path <args>` from the export, shown with the prefix the visitor chose. Caret commands use the same order of arguments. */
+interface Props { usage: string; path: string }
+const { usage, path } = Astro.props;
+const [first = '', ...rest] = path.split(' ');
+const args = usage.replace(/^\//, '').slice(path.length).trim();
+---
+<span class="cmd"><span class="nb"><span class="c-slash"><b>/</b></span><span class="c-caret"><b>^</b></span>{first}</span>{rest.length > 0 && ` ${rest.join(' ')}`}</span>{args && <span class="args"> {args}</span>}

@@ -1,0 +1,32 @@
+---
+import Chat from './Chat.astro';
+import Msg from './Msg.astro';
+import Cmd from './Cmd.astro';
+/** The visitor picks a command and sees the reply. CSS only, so it works without JavaScript. */
+const picks = [['warn', 'Warn someone'], ['level', 'Check a level'], ['give', 'Run a giveaway'], ['play', 'Play a song']] as const;
+---
+<Chat channel="general" class="demo">
+  <div class="demo-stage">
+    <div class="demo-item d-warn">
+      <Msg name="Kiran" face="d"><p>join my server!! link in my bio, ask me for the invite</p></Msg>
+      <Msg name="Asha" face="c"><p><Cmd plain slash="warn user:@Kiran reason:posting invite links" caret="warn @Kiran posting invite links" /></p></Msg>
+      <Msg><div class="embed ok"><p><strong>Case #12:</strong> warned Kiran, now at 2 active warnings.</p></div></Msg>
+    </div>
+    <div class="demo-item d-level">
+      <Msg name="Bibek" face="b"><p><Cmd plain text="level" /></p></Msg>
+      <Msg><div class="embed"><p class="embed-title">Bibek, level 7</p><p>310 of 1,500 XP to level 8</p><dl><div><dt>Rank</dt><dd>#4</dd></div><div><dt>Total XP</dt><dd>5,210</dd></div><div><dt>Activity</dt><dd>318 messages, 95 voice minutes</dd></div></dl></div></Msg>
+    </div>
+    <div class="demo-item d-give">
+      <Msg name="Asha" face="c"><p><Cmd plain slash="giveaway create duration:2d winners:1 prize:Steam key" caret="giveaway create 2d 1 Steam key" /></p></Msg>
+      <Msg><div class="embed"><p class="embed-title">Giveaway: Steam key</p><p>Ends in 2 days (29 December 2026 18:00)<br>1 winner<br>Hosted by <span class="at">@Asha</span></p><p class="soft">Giveaway #3</p></div><div class="fake-btns"><span class="fake-btn blue">Enter (0)</span></div></Msg>
+    </div>
+    <div class="demo-item d-play">
+      <Msg name="Sita" face="d"><p><Cmd plain slash="play query:resham firiri" caret="play resham firiri" /></p></Msg>
+      <Msg><div class="embed"><p class="embed-title">Now playing</p><p><strong>Resham Firiri</strong></p><dl><div><dt>Artist</dt><dd>Nepali folk song</dd></div><div><dt>Length</dt><dd>4:02</dd></div><div><dt>Requested by</dt><dd><span class="at">@Sita</span></dd></div></dl></div><div class="fake-btns"><span class="fake-btn blue">Pause</span><span class="fake-btn">Skip</span><span class="fake-btn">Loop</span></div></Msg>
+    </div>
+  </div>
+  <fieldset class="picks" slot="after">
+    <legend>Try a command</legend>
+    {picks.map(([id, label], i) => <label><input type="radio" name="demo" id={`d-${id}`} checked={i === 0} autocomplete="off"><span>{label}</span></label>)}
+  </fieldset>
+</Chat>

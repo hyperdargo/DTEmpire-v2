@@ -1,0 +1,2712 @@
+{
+  "prefix": "^",
+  "categories": [
+    {
+      "id": "utility",
+      "name": "Utility",
+      "description": "Help, reminders, announcements, custom commands, backups and server settings.",
+      "commands": [
+        {
+          "name": "help",
+          "description": "Shows every command, or how to use one",
+          "aliases": [
+            "commands",
+            "h",
+            "musichelp",
+            "mhelp",
+            "mod help",
+            "mod"
+          ],
+          "usage": "/help [command]",
+          "permissions": [],
+          "subcommands": []
+        },
+        {
+          "name": "info",
+          "description": "About this bot, with links",
+          "aliases": [
+            "about",
+            "botinfo",
+            "aboutme"
+          ],
+          "usage": "/info",
+          "permissions": [],
+          "subcommands": []
+        },
+        {
+          "name": "invite",
+          "description": "Links to add the bot or get support",
+          "aliases": [
+            "supportserver",
+            "invitelink"
+          ],
+          "usage": "/invite",
+          "permissions": [],
+          "subcommands": []
+        },
+        {
+          "name": "uptime",
+          "description": "How long the bot has been online, and its ping",
+          "aliases": [
+            "status",
+            "ping"
+          ],
+          "usage": "/uptime",
+          "permissions": [],
+          "subcommands": []
+        },
+        {
+          "name": "whois",
+          "description": "Shows details about a user",
+          "aliases": [
+            "userinfo",
+            "user"
+          ],
+          "usage": "/whois [user] [name]",
+          "permissions": [],
+          "subcommands": []
+        },
+        {
+          "name": "serverstats",
+          "description": "Shows details about this server",
+          "aliases": [
+            "serverstatistics",
+            "guildstats",
+            "stats",
+            "serverinfo",
+            "guildinfo"
+          ],
+          "usage": "/serverstats",
+          "permissions": [],
+          "subcommands": []
+        },
+        {
+          "name": "remind",
+          "description": "Reminds you about something later",
+          "aliases": [
+            "reminder"
+          ],
+          "usage": "/remind",
+          "permissions": [],
+          "subcommands": [
+            {
+              "path": "remind create",
+              "description": "Sets a reminder",
+              "usage": "/remind create <when> [repeat] [deliver] <text>",
+              "permissions": []
+            },
+            {
+              "path": "remind list",
+              "description": "Shows your reminders",
+              "usage": "/remind list",
+              "permissions": []
+            },
+            {
+              "path": "remind delete",
+              "description": "Deletes one of your reminders",
+              "usage": "/remind delete <id>",
+              "permissions": []
+            }
+          ]
+        },
+        {
+          "name": "afk",
+          "description": "Marks you as away until your next message",
+          "aliases": [],
+          "usage": "/afk [reason]",
+          "permissions": [],
+          "subcommands": []
+        },
+        {
+          "name": "snipe",
+          "description": "Shows recently deleted messages",
+          "aliases": [
+            "deleted",
+            "ghostping"
+          ],
+          "usage": "/snipe",
+          "permissions": [],
+          "subcommands": [
+            {
+              "path": "snipe show",
+              "description": "Shows the last deleted messages in this channel",
+              "usage": "/snipe show",
+              "permissions": [
+                "Manage Messages"
+              ]
+            },
+            {
+              "path": "snipe clear",
+              "description": "Forgets the deleted messages of this channel",
+              "usage": "/snipe clear",
+              "permissions": [
+                "Manage Messages"
+              ]
+            },
+            {
+              "path": "snipe enable",
+              "description": "Starts remembering deleted messages for up to one hour",
+              "usage": "/snipe enable",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "snipe disable",
+              "description": "Stops and forgets everything remembered here",
+              "usage": "/snipe disable",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "snipe privacy",
+              "description": "Choose whether your deleted messages can be shown, in every server",
+              "usage": "/snipe privacy <hide>",
+              "permissions": []
+            }
+          ]
+        },
+        {
+          "name": "sticky",
+          "description": "Keeps one message at the bottom of a channel",
+          "aliases": [
+            "stickymessage",
+            "pinmessage"
+          ],
+          "usage": "/sticky",
+          "permissions": [
+            "Manage Messages"
+          ],
+          "subcommands": [
+            {
+              "path": "sticky set",
+              "description": "Sets the sticky message of this channel",
+              "usage": "/sticky set <text>",
+              "permissions": [
+                "Manage Messages"
+              ]
+            },
+            {
+              "path": "sticky embed",
+              "description": "Sets a sticky message with a title",
+              "usage": "/sticky embed <title> [text]",
+              "permissions": [
+                "Manage Messages"
+              ]
+            },
+            {
+              "path": "sticky view",
+              "description": "Shows the sticky message of this channel",
+              "usage": "/sticky view",
+              "permissions": [
+                "Manage Messages"
+              ]
+            },
+            {
+              "path": "sticky remove",
+              "description": "Removes the sticky message of this channel",
+              "usage": "/sticky remove",
+              "permissions": [
+                "Manage Messages"
+              ]
+            },
+            {
+              "path": "sticky list",
+              "description": "Shows every sticky message in this server",
+              "usage": "/sticky list",
+              "permissions": [
+                "Manage Messages"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "announce",
+          "description": "Posts an announcement or a custom embed",
+          "aliases": [
+            "announcement",
+            "embed"
+          ],
+          "usage": "/announce",
+          "permissions": [
+            "Manage Messages"
+          ],
+          "subcommands": [
+            {
+              "path": "announce create",
+              "description": "Posts an announcement",
+              "usage": "/announce create <channel> [ping] [text] [image]",
+              "permissions": [
+                "Manage Messages"
+              ]
+            },
+            {
+              "path": "announce role",
+              "description": "Posts an announcement that pings one role",
+              "usage": "/announce role <channel> <role> [text] [image]",
+              "permissions": [
+                "Manage Messages"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "event",
+          "description": "Plans events that people can sign up for",
+          "aliases": [
+            "events",
+            "createevent"
+          ],
+          "usage": "/event",
+          "permissions": [],
+          "subcommands": [
+            {
+              "path": "event create",
+              "description": "Posts an event with sign-up buttons",
+              "usage": "/event create [channel] <details>",
+              "permissions": [
+                "Manage Events"
+              ]
+            },
+            {
+              "path": "event discord",
+              "description": "Same, and adds it to the server's own event list",
+              "usage": "/event discord [channel] <details>",
+              "permissions": [
+                "Manage Events"
+              ]
+            },
+            {
+              "path": "event list",
+              "description": "Shows the upcoming events",
+              "usage": "/event list",
+              "permissions": []
+            },
+            {
+              "path": "event cancel",
+              "description": "Cancels an event",
+              "usage": "/event cancel <id>",
+              "permissions": [
+                "Manage Events"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "dm",
+          "description": "Sends a member a message from this server",
+          "aliases": [
+            "directmessage"
+          ],
+          "usage": "/dm [user] <message>",
+          "permissions": [
+            "Manage Guild"
+          ],
+          "subcommands": []
+        },
+        {
+          "name": "customcommand",
+          "description": "Your server's own commands",
+          "aliases": [
+            "cc"
+          ],
+          "usage": "/customcommand",
+          "permissions": [],
+          "subcommands": [
+            {
+              "path": "customcommand add",
+              "description": "Adds a command that answers with text",
+              "usage": "/customcommand add <name> <response>",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "customcommand embed",
+              "description": "Adds a command that answers with an embed",
+              "usage": "/customcommand embed <name> <response>",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "customcommand edit",
+              "description": "Changes the answer of a command",
+              "usage": "/customcommand edit <name> <response>",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "customcommand remove",
+              "description": "Deletes a command",
+              "usage": "/customcommand remove <name>",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "customcommand show",
+              "description": "Shows the unfilled answer of a command",
+              "usage": "/customcommand show <name>",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "customcommand list",
+              "description": "Shows this server's custom commands",
+              "usage": "/customcommand list",
+              "permissions": []
+            }
+          ]
+        },
+        {
+          "name": "schedule",
+          "description": "Posts a message later, once or repeatedly",
+          "aliases": [],
+          "usage": "/schedule",
+          "permissions": [
+            "Manage Guild"
+          ],
+          "subcommands": [
+            {
+              "path": "schedule create",
+              "description": "Schedules a message",
+              "usage": "/schedule create <channel> <when> [every] <text>",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "schedule list",
+              "description": "Shows the scheduled messages",
+              "usage": "/schedule list",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "schedule resume",
+              "description": "Continues a paused message, now under your name",
+              "usage": "/schedule resume <id>",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "schedule delete",
+              "description": "Deletes a scheduled message",
+              "usage": "/schedule delete <id>",
+              "permissions": [
+                "Manage Guild"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "backup",
+          "description": "Saves roles, channels and settings of this server",
+          "aliases": [],
+          "usage": "/backup",
+          "permissions": [
+            "Administrator"
+          ],
+          "subcommands": [
+            {
+              "path": "backup create",
+              "description": "Saves the server structure, without messages",
+              "usage": "/backup create [name]",
+              "permissions": [
+                "Administrator"
+              ]
+            },
+            {
+              "path": "backup list",
+              "description": "Shows the backups of this server",
+              "usage": "/backup list",
+              "permissions": [
+                "Administrator"
+              ]
+            },
+            {
+              "path": "backup view",
+              "description": "Shows what is in a backup",
+              "usage": "/backup view <id>",
+              "permissions": [
+                "Administrator"
+              ]
+            },
+            {
+              "path": "backup delete",
+              "description": "Deletes a backup (server owner only)",
+              "usage": "/backup delete <id>",
+              "permissions": [
+                "Administrator"
+              ]
+            },
+            {
+              "path": "backup restore",
+              "description": "Creates what is missing (server owner only)",
+              "usage": "/backup restore <id>",
+              "permissions": [
+                "Administrator"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "medianotifi",
+          "description": "Posts when a creator uploads a video or goes live",
+          "aliases": [
+            "medianotif",
+            "medianoti",
+            "mn"
+          ],
+          "usage": "/medianotifi",
+          "permissions": [
+            "Manage Guild"
+          ],
+          "subcommands": [
+            {
+              "path": "medianotifi setchannel",
+              "description": "Sets where notifications are posted",
+              "usage": "/medianotifi setchannel <channel>",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "medianotifi add",
+              "description": "Follows a creator",
+              "usage": "/medianotifi add <platform> [channel] <creator>",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "medianotifi remove",
+              "description": "Stops following a creator",
+              "usage": "/medianotifi remove <id>",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "medianotifi list",
+              "description": "Shows the creators this server follows",
+              "usage": "/medianotifi list",
+              "permissions": [
+                "Manage Guild"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "settings",
+          "description": "Prefix, modules and commands of this server",
+          "aliases": [],
+          "usage": "/settings",
+          "permissions": [
+            "Manage Guild"
+          ],
+          "subcommands": [
+            {
+              "path": "settings prefix view",
+              "description": "Shows the prefix",
+              "usage": "/settings prefix view",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "settings prefix set",
+              "description": "Changes the prefix",
+              "usage": "/settings prefix set <prefix>",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "settings prefix reset",
+              "description": "Goes back to the default prefix",
+              "usage": "/settings prefix reset",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "settings modules enable",
+              "description": "Turns a module on",
+              "usage": "/settings modules enable <module>",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "settings modules disable",
+              "description": "Turns a module off",
+              "usage": "/settings modules disable <module>",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "settings modules list",
+              "description": "Shows which modules are on",
+              "usage": "/settings modules list",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "settings commands enable",
+              "description": "Turns a command back on",
+              "usage": "/settings commands enable <command>",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "settings commands disable",
+              "description": "Turns a command off for everyone",
+              "usage": "/settings commands disable <command>",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "settings commands list",
+              "description": "Shows which commands are off",
+              "usage": "/settings commands list",
+              "permissions": [
+                "Manage Guild"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "setchannel",
+          "description": "Shows which command sets each channel",
+          "aliases": [
+            "configchannel",
+            "channelset"
+          ],
+          "usage": "/setchannel",
+          "permissions": [
+            "Manage Guild"
+          ],
+          "subcommands": []
+        }
+      ]
+    },
+    {
+      "id": "moderation",
+      "name": "Moderation",
+      "description": "Bans, timeouts, warnings, numbered cases, appeals and channel tools.",
+      "commands": [
+        {
+          "name": "ban",
+          "description": "Ban someone, for good or for a while, even if they already left",
+          "aliases": [
+            "mod ban"
+          ],
+          "usage": "/ban <user> [duration] [delete_days] [reason]",
+          "permissions": [
+            "Ban Members"
+          ],
+          "subcommands": []
+        },
+        {
+          "name": "unban",
+          "description": "Lift a ban",
+          "aliases": [
+            "mod unban"
+          ],
+          "usage": "/unban <user> [reason]",
+          "permissions": [
+            "Ban Members"
+          ],
+          "subcommands": []
+        },
+        {
+          "name": "kick",
+          "description": "Remove a member from the server",
+          "aliases": [
+            "mod kick"
+          ],
+          "usage": "/kick <user> [reason]",
+          "permissions": [
+            "Kick Members"
+          ],
+          "subcommands": []
+        },
+        {
+          "name": "softban",
+          "description": "Kick a member and delete their recent messages",
+          "aliases": [],
+          "usage": "/softban <user> [delete_days] [reason]",
+          "permissions": [
+            "Ban Members"
+          ],
+          "subcommands": []
+        },
+        {
+          "name": "timeout",
+          "description": "Stop a member from talking for up to 28 days",
+          "aliases": [
+            "mute",
+            "mod mute"
+          ],
+          "usage": "/timeout <user> [duration] [reason]",
+          "permissions": [
+            "Moderate Members"
+          ],
+          "subcommands": []
+        },
+        {
+          "name": "untimeout",
+          "description": "End a member's timeout early",
+          "aliases": [
+            "unmute",
+            "mod unmute"
+          ],
+          "usage": "/untimeout <user> [reason]",
+          "permissions": [
+            "Moderate Members"
+          ],
+          "subcommands": []
+        },
+        {
+          "name": "warn",
+          "description": "Warn a member",
+          "aliases": [
+            "mod warn"
+          ],
+          "usage": "/warn <user> [reason]",
+          "permissions": [
+            "Moderate Members"
+          ],
+          "subcommands": []
+        },
+        {
+          "name": "nickname",
+          "description": "Change or reset a member's nickname",
+          "aliases": [
+            "nick"
+          ],
+          "usage": "/nickname <user> [nickname]",
+          "permissions": [
+            "Manage Nicknames"
+          ],
+          "subcommands": []
+        },
+        {
+          "name": "warnings",
+          "description": "See and remove warnings",
+          "aliases": [
+            "mod warnings"
+          ],
+          "usage": "/warnings",
+          "permissions": [
+            "Moderate Members"
+          ],
+          "subcommands": [
+            {
+              "path": "warnings list",
+              "description": "Show a member's warnings",
+              "usage": "/warnings list [user]",
+              "permissions": [
+                "Moderate Members"
+              ]
+            },
+            {
+              "path": "warnings clear",
+              "description": "Remove all active warnings of a member",
+              "usage": "/warnings clear <user>",
+              "permissions": [
+                "Moderate Members"
+              ]
+            },
+            {
+              "path": "warnings remove",
+              "description": "Remove one warning by its case number",
+              "usage": "/warnings remove <number>",
+              "permissions": [
+                "Moderate Members"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "case",
+          "description": "Look up and manage moderation cases",
+          "aliases": [],
+          "usage": "/case",
+          "permissions": [
+            "Moderate Members"
+          ],
+          "subcommands": [
+            {
+              "path": "case view",
+              "description": "Show one case",
+              "usage": "/case view <number>",
+              "permissions": [
+                "Moderate Members"
+              ]
+            },
+            {
+              "path": "case reason",
+              "description": "Change the reason of a case",
+              "usage": "/case reason <number> <reason>",
+              "permissions": [
+                "Moderate Members"
+              ]
+            },
+            {
+              "path": "case list",
+              "description": "Show the latest cases, for everyone or one user",
+              "usage": "/case list [user]",
+              "permissions": [
+                "Moderate Members"
+              ]
+            },
+            {
+              "path": "case delete",
+              "description": "Delete a case record for good",
+              "usage": "/case delete <number>",
+              "permissions": [
+                "Manage Guild",
+                "Moderate Members"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "cleanup",
+          "description": "Delete recent messages, all of them or only some",
+          "aliases": [
+            "clean",
+            "clear",
+            "purge",
+            "mod clear"
+          ],
+          "usage": "/cleanup [user] [filter] [count] [contains]",
+          "permissions": [
+            "Manage Messages"
+          ],
+          "subcommands": []
+        },
+        {
+          "name": "slowmode",
+          "description": "Limit how often members can write in a channel",
+          "aliases": [],
+          "usage": "/slowmode [channel] <duration>",
+          "permissions": [
+            "Manage Channels"
+          ],
+          "subcommands": []
+        },
+        {
+          "name": "lock",
+          "description": "Stop members from writing in a channel",
+          "aliases": [],
+          "usage": "/lock [channel] [reason]",
+          "permissions": [
+            "Manage Channels"
+          ],
+          "subcommands": []
+        },
+        {
+          "name": "unlock",
+          "description": "Undo a lock and restore the earlier permissions",
+          "aliases": [],
+          "usage": "/unlock [channel] [reason]",
+          "permissions": [
+            "Manage Channels"
+          ],
+          "subcommands": []
+        },
+        {
+          "name": "addrole",
+          "description": "Give up to 3 roles to up to 5 members",
+          "aliases": [
+            "giverole",
+            "roleadd",
+            "mod addrole"
+          ],
+          "usage": "/addrole <role> [role2] [role3] <user> [user2] [user3] [user4] [user5]",
+          "permissions": [
+            "Manage Roles"
+          ],
+          "subcommands": []
+        },
+        {
+          "name": "removerole",
+          "description": "Take up to 3 roles from up to 5 members",
+          "aliases": [
+            "takerole",
+            "roleremove",
+            "mod removerole"
+          ],
+          "usage": "/removerole <role> [role2] [role3] <user> [user2] [user3] [user4] [user5]",
+          "permissions": [
+            "Manage Roles"
+          ],
+          "subcommands": []
+        },
+        {
+          "name": "appeals",
+          "description": "Let people appeal bans and timeouts, and review their appeals",
+          "aliases": [],
+          "usage": "/appeals",
+          "permissions": [
+            "Moderate Members"
+          ],
+          "subcommands": [
+            {
+              "path": "appeals setup",
+              "description": "Choose the staff channel for appeals, or turn appeals off",
+              "usage": "/appeals setup [channel] [enabled]",
+              "permissions": [
+                "Manage Guild",
+                "Moderate Members"
+              ]
+            },
+            {
+              "path": "appeals list",
+              "description": "Show open appeals",
+              "usage": "/appeals list",
+              "permissions": [
+                "Moderate Members"
+              ]
+            },
+            {
+              "path": "appeals accept",
+              "description": "Accept an appeal and lift the punishment",
+              "usage": "/appeals accept <id> [note]",
+              "permissions": [
+                "Moderate Members"
+              ]
+            },
+            {
+              "path": "appeals deny",
+              "description": "Deny an appeal",
+              "usage": "/appeals deny <id> [note]",
+              "permissions": [
+                "Moderate Members"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "modsettings",
+          "description": "See and change how moderation works here",
+          "aliases": [
+            "mod settings"
+          ],
+          "usage": "/modsettings",
+          "permissions": [
+            "Manage Guild"
+          ],
+          "subcommands": [
+            {
+              "path": "modsettings view",
+              "description": "Show the current settings",
+              "usage": "/modsettings view",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "modsettings dm",
+              "description": "Message members when they are punished",
+              "usage": "/modsettings dm <enabled>",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "modsettings reason",
+              "description": "Require a reason for every action",
+              "usage": "/modsettings reason <enabled>",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "modsettings expiry",
+              "description": "Let warnings expire after some days",
+              "usage": "/modsettings expiry <days>",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "modsettings escalation",
+              "description": "Punish automatically after a number of warnings",
+              "usage": "/modsettings escalation <action> <warnings> [duration]",
+              "permissions": [
+                "Manage Guild"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "protection",
+      "name": "Protection",
+      "description": "Automod, anti-raid, anti-nuke and verification.",
+      "commands": [
+        {
+          "name": "automod",
+          "description": "Remove bad words, invites, links, spam and more",
+          "aliases": [
+            "mod badwords",
+            "badwords"
+          ],
+          "usage": "/automod",
+          "permissions": [
+            "Manage Guild"
+          ],
+          "subcommands": [
+            {
+              "path": "automod view",
+              "description": "Show the automod rules",
+              "usage": "/automod view",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "automod enable",
+              "description": "Turn a rule on (bad words when no rule is given)",
+              "usage": "/automod enable [rule]",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "automod disable",
+              "description": "Turn a rule off (bad words when no rule is given)",
+              "usage": "/automod disable [rule]",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "automod action",
+              "description": "Choose what happens when a rule is broken",
+              "usage": "/automod action <rule> <action>",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "automod limits",
+              "description": "Change thresholds and the timeout length",
+              "usage": "/automod limits [messages] [seconds] [duplicates] [mentions] [caps] [timeout]",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "automod words add",
+              "description": "Add words to the bad word list",
+              "usage": "/automod words add <word>",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "automod words remove",
+              "description": "Remove words from the bad word list",
+              "usage": "/automod words remove <word>",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "automod words list",
+              "description": "Show the bad word list",
+              "usage": "/automod words list",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "automod words global",
+              "description": "Use the built-in word list as well, or not",
+              "usage": "/automod words global <use>",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "automod exempt role",
+              "description": "Exempt a role from automod, or undo it",
+              "usage": "/automod exempt role <role>",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "automod exempt channel",
+              "description": "Exempt a channel or category from automod, or undo it",
+              "usage": "/automod exempt channel <channel>",
+              "permissions": [
+                "Manage Guild"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "links",
+          "description": "Choose where links are allowed",
+          "aliases": [
+            "mod linkchannel",
+            "mod linkprotection"
+          ],
+          "usage": "/links",
+          "permissions": [
+            "Manage Guild"
+          ],
+          "subcommands": [
+            {
+              "path": "links add",
+              "description": "Allow links in a channel. Shows the list when empty",
+              "usage": "/links add [channel]",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "links remove",
+              "description": "Stop allowing links in a channel",
+              "usage": "/links remove <channel>",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "links list",
+              "description": "Show where links are allowed",
+              "usage": "/links list",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "links enable",
+              "description": "Block links outside the allowed places",
+              "usage": "/links enable",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "links disable",
+              "description": "Stop blocking links",
+              "usage": "/links disable",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "links domain add",
+              "description": "Allow a domain and its subdomains everywhere",
+              "usage": "/links domain add <domain>",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "links domain remove",
+              "description": "Stop allowing a domain",
+              "usage": "/links domain remove <domain>",
+              "permissions": [
+                "Manage Guild"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "antiraid",
+          "description": "React to mass joins and very new accounts",
+          "aliases": [],
+          "usage": "/antiraid",
+          "permissions": [
+            "Manage Guild"
+          ],
+          "subcommands": [
+            {
+              "path": "antiraid view",
+              "description": "Show anti-raid settings",
+              "usage": "/antiraid view",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "antiraid enable",
+              "description": "Turn anti-raid on",
+              "usage": "/antiraid enable",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "antiraid disable",
+              "description": "Turn anti-raid off and end raid mode",
+              "usage": "/antiraid disable",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "antiraid set",
+              "description": "Change the action and the limits",
+              "usage": "/antiraid set [action] [joins] [seconds] [min-age] [length] [timeout]",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "antiraid start",
+              "description": "Turn raid mode on now",
+              "usage": "/antiraid start",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "antiraid stop",
+              "description": "End raid mode now",
+              "usage": "/antiraid stop",
+              "permissions": [
+                "Manage Guild"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "antinuke",
+          "description": "Stop one account from destroying the server",
+          "aliases": [],
+          "usage": "/antinuke",
+          "permissions": [
+            "Manage Guild"
+          ],
+          "subcommands": [
+            {
+              "path": "antinuke view",
+              "description": "Show anti-nuke settings",
+              "usage": "/antinuke view",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "antinuke enable",
+              "description": "Turn anti-nuke on (server owner only)",
+              "usage": "/antinuke enable",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "antinuke disable",
+              "description": "Turn anti-nuke off (server owner only)",
+              "usage": "/antinuke disable",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "antinuke set",
+              "description": "Change the action and limits (server owner only)",
+              "usage": "/antinuke set [action] [seconds] [channels] [roles] [bans] [kicks] [webhooks] [grants] [bots] [role-changes] [total]",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "antinuke quarantined",
+              "description": "Show who is in quarantine (server owner only)",
+              "usage": "/antinuke quarantined",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "antinuke restore",
+              "description": "Give a quarantined user their roles back (server owner only)",
+              "usage": "/antinuke restore <user>",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "antinuke trust add",
+              "description": "Never stop this user or bot (server owner only)",
+              "usage": "/antinuke trust add <user>",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "antinuke trust remove",
+              "description": "Stop trusting a user (server owner only)",
+              "usage": "/antinuke trust remove <user>",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "antinuke trust list",
+              "description": "Show trusted users (server owner only)",
+              "usage": "/antinuke trust list",
+              "permissions": [
+                "Manage Guild"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "verify",
+          "description": "Let new members verify to get a role",
+          "aliases": [],
+          "usage": "/verify",
+          "permissions": [
+            "Manage Guild"
+          ],
+          "subcommands": [
+            {
+              "path": "verify setup",
+              "description": "Choose the role and post the panel",
+              "usage": "/verify setup <role> <channel> [mode] [message]",
+              "permissions": [
+                "Manage Guild",
+                "Manage Roles"
+              ]
+            },
+            {
+              "path": "verify panel",
+              "description": "Post the panel again",
+              "usage": "/verify panel [channel]",
+              "permissions": [
+                "Manage Guild",
+                "Manage Roles"
+              ]
+            },
+            {
+              "path": "verify disable",
+              "description": "Turn verification off",
+              "usage": "/verify disable",
+              "permissions": [
+                "Manage Guild"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "community",
+      "name": "Community",
+      "description": "Logs, welcome messages, automatic and self-chosen roles, invite tracking and personal voice rooms.",
+      "commands": [
+        {
+          "name": "logs",
+          "description": "Choose where this server's logs go",
+          "aliases": [
+            "setlogs",
+            "autologs",
+            "createlogs",
+            "setup-logs",
+            "mod logs"
+          ],
+          "usage": "/logs",
+          "permissions": [
+            "Manage Guild"
+          ],
+          "subcommands": [
+            {
+              "path": "logs view",
+              "description": "Show the current log channels",
+              "usage": "/logs view",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "logs set",
+              "description": "Send logs to a channel, or create private log channels",
+              "usage": "/logs set [category] [channel] [create]",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "logs test",
+              "description": "Send a test entry",
+              "usage": "/logs test [category]",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "logs private",
+              "description": "Log messages from channels hidden from @everyone too (administrators)",
+              "usage": "/logs private <enabled>",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "logs disable",
+              "description": "Stop logging",
+              "usage": "/logs disable [category]",
+              "permissions": [
+                "Manage Guild"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "welcome",
+          "description": "Greet people who join and say goodbye to those who leave",
+          "aliases": [
+            "welcomesetup",
+            "greetings"
+          ],
+          "usage": "/welcome",
+          "permissions": [
+            "Manage Guild"
+          ],
+          "subcommands": [
+            {
+              "path": "welcome view",
+              "description": "Show the current messages",
+              "usage": "/welcome view",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "welcome setup",
+              "description": "Choose the channel",
+              "usage": "/welcome setup [type] [channel]",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "welcome message",
+              "description": "Change the text",
+              "usage": "/welcome message <type> <text>",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "welcome style",
+              "description": "Turn the embed and image card on or off",
+              "usage": "/welcome style <type> [embed] [card]",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "welcome dm",
+              "description": "Also send new members a direct message",
+              "usage": "/welcome dm <enabled> [text]",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "welcome test",
+              "description": "Preview a message here",
+              "usage": "/welcome test [type]",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "welcome disable",
+              "description": "Turn the messages off",
+              "usage": "/welcome disable [type]",
+              "permissions": [
+                "Manage Guild"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "autorole",
+          "description": "Give roles automatically to people or bots that join",
+          "aliases": [],
+          "usage": "/autorole",
+          "permissions": [
+            "Manage Roles"
+          ],
+          "subcommands": [
+            {
+              "path": "autorole list",
+              "description": "Show the automatic roles",
+              "usage": "/autorole list",
+              "permissions": [
+                "Manage Roles"
+              ]
+            },
+            {
+              "path": "autorole add",
+              "description": "Give a role to everyone who joins",
+              "usage": "/autorole add <role> [for]",
+              "permissions": [
+                "Manage Roles"
+              ]
+            },
+            {
+              "path": "autorole remove",
+              "description": "Stop giving a role",
+              "usage": "/autorole remove <role> [for]",
+              "permissions": [
+                "Manage Roles"
+              ]
+            },
+            {
+              "path": "autorole clear",
+              "description": "Stop giving all automatic roles",
+              "usage": "/autorole clear",
+              "permissions": [
+                "Manage Roles"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "invites",
+          "description": "See who invited whom",
+          "aliases": [],
+          "usage": "/invites",
+          "permissions": [],
+          "subcommands": [
+            {
+              "path": "invites show",
+              "description": "Show how many people someone invited",
+              "usage": "/invites show [user]",
+              "permissions": []
+            },
+            {
+              "path": "invites leaderboard",
+              "description": "Show the top inviters",
+              "usage": "/invites leaderboard",
+              "permissions": []
+            },
+            {
+              "path": "invites reset",
+              "description": "Reset the counts for one person or everyone",
+              "usage": "/invites reset [user]",
+              "permissions": [
+                "Manage Guild"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "reactionrole",
+          "description": "Let people choose their own roles",
+          "aliases": [
+            "rr",
+            "reactionroles",
+            "rolereaction"
+          ],
+          "usage": "/reactionrole",
+          "permissions": [
+            "Manage Roles"
+          ],
+          "subcommands": [
+            {
+              "path": "reactionrole create",
+              "description": "Post a new panel with buttons or a menu",
+              "usage": "/reactionrole create [role] [channel] [style] [mode] <title> [description]",
+              "permissions": [
+                "Manage Roles"
+              ]
+            },
+            {
+              "path": "reactionrole attach",
+              "description": "Use emoji reactions on an existing message",
+              "usage": "/reactionrole attach <message> <emoji> <role> [mode]",
+              "permissions": [
+                "Manage Roles"
+              ]
+            },
+            {
+              "path": "reactionrole add",
+              "description": "Add a role to a panel, or change its emoji and label",
+              "usage": "/reactionrole add <panel> <role> [emoji] [label]",
+              "permissions": [
+                "Manage Roles"
+              ]
+            },
+            {
+              "path": "reactionrole remove",
+              "description": "Take a role off a panel",
+              "usage": "/reactionrole remove <panel> <role>",
+              "permissions": [
+                "Manage Roles"
+              ]
+            },
+            {
+              "path": "reactionrole list",
+              "description": "Show all panels",
+              "usage": "/reactionrole list",
+              "permissions": [
+                "Manage Roles"
+              ]
+            },
+            {
+              "path": "reactionrole delete",
+              "description": "Delete a panel",
+              "usage": "/reactionrole delete <panel>",
+              "permissions": [
+                "Manage Roles"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "autoroom",
+          "description": "Give people a personal voice room when they join a hub channel",
+          "aliases": [
+            "autovc",
+            "voicecreator"
+          ],
+          "usage": "/autoroom",
+          "permissions": [
+            "Manage Channels"
+          ],
+          "subcommands": [
+            {
+              "path": "autoroom view",
+              "description": "Show the settings",
+              "usage": "/autoroom view",
+              "permissions": [
+                "Manage Channels"
+              ]
+            },
+            {
+              "path": "autoroom setup",
+              "description": "Choose the hub channel, or let me create one",
+              "usage": "/autoroom setup [channel]",
+              "permissions": [
+                "Manage Channels"
+              ]
+            },
+            {
+              "path": "autoroom category",
+              "description": "Choose where new rooms go",
+              "usage": "/autoroom category [category]",
+              "permissions": [
+                "Manage Channels"
+              ]
+            },
+            {
+              "path": "autoroom name",
+              "description": "Set the name of new rooms",
+              "usage": "/autoroom name <template>",
+              "permissions": [
+                "Manage Channels"
+              ]
+            },
+            {
+              "path": "autoroom limit",
+              "description": "Set the user limit of new rooms",
+              "usage": "/autoroom limit <limit>",
+              "permissions": [
+                "Manage Channels"
+              ]
+            },
+            {
+              "path": "autoroom bitrate",
+              "description": "Set the bitrate of new rooms",
+              "usage": "/autoroom bitrate <kbps>",
+              "permissions": [
+                "Manage Channels"
+              ]
+            },
+            {
+              "path": "autoroom private",
+              "description": "Start new rooms locked",
+              "usage": "/autoroom private <enabled>",
+              "permissions": [
+                "Manage Channels"
+              ]
+            },
+            {
+              "path": "autoroom list",
+              "description": "Show open rooms",
+              "usage": "/autoroom list",
+              "permissions": [
+                "Manage Channels"
+              ]
+            },
+            {
+              "path": "autoroom cleanup",
+              "description": "Delete empty rooms now",
+              "usage": "/autoroom cleanup",
+              "permissions": [
+                "Manage Channels"
+              ]
+            },
+            {
+              "path": "autoroom disable",
+              "description": "Turn personal rooms off",
+              "usage": "/autoroom disable",
+              "permissions": [
+                "Manage Channels"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "support",
+      "name": "Tickets",
+      "description": "Private tickets with forms, claims and transcripts.",
+      "commands": [
+        {
+          "name": "ticket",
+          "description": "Private tickets between members and staff",
+          "aliases": [
+            "tickets",
+            "support"
+          ],
+          "usage": "/ticket",
+          "permissions": [],
+          "subcommands": [
+            {
+              "path": "ticket setup",
+              "description": "Turn on a ticket type and choose who handles it",
+              "usage": "/ticket setup [type] [staff_role] [category] [ping_staff] [color] [label] [emoji] [welcome]",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "ticket panel",
+              "description": "Post the buttons that open a ticket",
+              "usage": "/ticket panel [type] [channel]",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "ticket disable",
+              "description": "Stop accepting new tickets",
+              "usage": "/ticket disable [type]",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "ticket logs",
+              "description": "Choose the private channel for closed tickets and transcripts",
+              "usage": "/ticket logs <channel>",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "ticket close",
+              "description": "Close this ticket",
+              "usage": "/ticket close [reason]",
+              "permissions": []
+            },
+            {
+              "path": "ticket reopen",
+              "description": "Reopen this closed ticket",
+              "usage": "/ticket reopen",
+              "permissions": []
+            },
+            {
+              "path": "ticket claim",
+              "description": "Take responsibility for this ticket",
+              "usage": "/ticket claim",
+              "permissions": []
+            },
+            {
+              "path": "ticket unclaim",
+              "description": "Release this ticket for someone else",
+              "usage": "/ticket unclaim",
+              "permissions": []
+            },
+            {
+              "path": "ticket add",
+              "description": "Let a member see this ticket",
+              "usage": "/ticket add <user>",
+              "permissions": []
+            },
+            {
+              "path": "ticket remove",
+              "description": "Remove an added member from this ticket",
+              "usage": "/ticket remove <user>",
+              "permissions": []
+            },
+            {
+              "path": "ticket rename",
+              "description": "Rename this ticket channel",
+              "usage": "/ticket rename <name>",
+              "permissions": []
+            },
+            {
+              "path": "ticket transcript",
+              "description": "Get a ticket transcript",
+              "usage": "/ticket transcript [number]",
+              "permissions": []
+            },
+            {
+              "path": "ticket delete",
+              "description": "Delete this ticket channel and keep its transcript",
+              "usage": "/ticket delete",
+              "permissions": []
+            },
+            {
+              "path": "ticket search",
+              "description": "Find tickets you can manage",
+              "usage": "/ticket search [user] [type] [status] [text]",
+              "permissions": []
+            },
+            {
+              "path": "ticket stats",
+              "description": "Show ticket numbers for this server",
+              "usage": "/ticket stats",
+              "permissions": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "economy",
+      "name": "Economy",
+      "description": "Play money with jobs, property, banking, a lottery and betting games.",
+      "commands": [
+        {
+          "name": "economy",
+          "description": "Play money: jobs, property, bank, lottery and games",
+          "aliases": [
+            "eco",
+            "money",
+            "rich"
+          ],
+          "usage": "/economy [action] [details]",
+          "permissions": [],
+          "subcommands": [
+            {
+              "path": "economy work",
+              "description": "Work a shift for your salary",
+              "usage": "/economy work",
+              "permissions": []
+            },
+            {
+              "path": "economy daily",
+              "description": "Claim your daily check-in reward",
+              "usage": "/economy daily",
+              "permissions": []
+            },
+            {
+              "path": "economy streak",
+              "description": "See your check-in streak and next reward",
+              "usage": "/economy streak",
+              "permissions": []
+            },
+            {
+              "path": "economy jobs",
+              "description": "List the jobs and what they need",
+              "usage": "/economy jobs",
+              "permissions": []
+            },
+            {
+              "path": "economy apply",
+              "description": "Apply for a job",
+              "usage": "/economy apply <job>",
+              "permissions": []
+            },
+            {
+              "path": "economy properties",
+              "description": "List what you own",
+              "usage": "/economy properties",
+              "permissions": []
+            },
+            {
+              "path": "economy buy",
+              "description": "Buy a property, or see what is for sale",
+              "usage": "/economy buy [type] [property]",
+              "permissions": []
+            },
+            {
+              "path": "economy sell",
+              "description": "Sell a property you own",
+              "usage": "/economy sell <type> <number>",
+              "permissions": []
+            },
+            {
+              "path": "economy leaderboard",
+              "description": "The ten richest players here",
+              "usage": "/economy leaderboard",
+              "permissions": []
+            },
+            {
+              "path": "economy profile",
+              "description": "See someone's economy profile",
+              "usage": "/economy profile [user]",
+              "permissions": []
+            },
+            {
+              "path": "economy steal",
+              "description": "Try to steal from someone's wallet; half the attempts end in a fine",
+              "usage": "/economy steal <user>",
+              "permissions": []
+            },
+            {
+              "path": "economy pay",
+              "description": "Send money to someone",
+              "usage": "/economy pay <user> <amount>",
+              "permissions": []
+            },
+            {
+              "path": "economy race",
+              "description": "Bet on a random horse; one in five wins three times the bet",
+              "usage": "/economy race <amount>",
+              "permissions": []
+            },
+            {
+              "path": "economy football",
+              "description": "Bet on a team to win twice the bet",
+              "usage": "/economy football <amount> <team>",
+              "permissions": []
+            },
+            {
+              "path": "economy gamble",
+              "description": "Even chance to double your bet or lose it",
+              "usage": "/economy gamble <amount>",
+              "permissions": []
+            },
+            {
+              "path": "economy help",
+              "description": "How the economy works",
+              "usage": "/economy help",
+              "permissions": []
+            },
+            {
+              "path": "economy bank view",
+              "description": "See your bank account",
+              "usage": "/economy bank view",
+              "permissions": []
+            },
+            {
+              "path": "economy bank deposit",
+              "description": "Move money from your wallet to the bank",
+              "usage": "/economy bank deposit [amount]",
+              "permissions": []
+            },
+            {
+              "path": "economy bank withdraw",
+              "description": "Move money from the bank to your wallet",
+              "usage": "/economy bank withdraw [amount]",
+              "permissions": []
+            },
+            {
+              "path": "economy bank collect",
+              "description": "Collect a day of income from your properties",
+              "usage": "/economy bank collect",
+              "permissions": []
+            },
+            {
+              "path": "economy fd create",
+              "description": "Lock bank money for 3% interest a day",
+              "usage": "/economy fd create <amount> <days>",
+              "permissions": []
+            },
+            {
+              "path": "economy fd view",
+              "description": "List your fixed deposits",
+              "usage": "/economy fd view",
+              "permissions": []
+            },
+            {
+              "path": "economy fd withdraw",
+              "description": "Take out an unlocked fixed deposit",
+              "usage": "/economy fd withdraw [number]",
+              "permissions": []
+            },
+            {
+              "path": "economy loan apply",
+              "description": "Borrow up to 80% of your property value",
+              "usage": "/economy loan apply <amount>",
+              "permissions": []
+            },
+            {
+              "path": "economy loan repay",
+              "description": "Pay back your loan",
+              "usage": "/economy loan repay <amount>",
+              "permissions": []
+            },
+            {
+              "path": "economy loan status",
+              "description": "See what you owe or could borrow",
+              "usage": "/economy loan status",
+              "permissions": []
+            },
+            {
+              "path": "economy lottery view",
+              "description": "See the jackpot and your tickets",
+              "usage": "/economy lottery view",
+              "permissions": []
+            },
+            {
+              "path": "economy lottery buy",
+              "description": "Buy a lottery ticket",
+              "usage": "/economy lottery buy <number>",
+              "permissions": []
+            },
+            {
+              "path": "economy lottery result",
+              "description": "See the last draw",
+              "usage": "/economy lottery result",
+              "permissions": []
+            },
+            {
+              "path": "economy lottery force",
+              "description": "Draw the lottery now",
+              "usage": "/economy lottery force",
+              "permissions": [
+                "Administrator"
+              ]
+            },
+            {
+              "path": "economy lottery auto",
+              "description": "Buy the same numbers every round",
+              "usage": "/economy lottery auto <mode> [number]",
+              "permissions": []
+            },
+            {
+              "path": "economy tax channel",
+              "description": "Choose where tax giveaways are posted",
+              "usage": "/economy tax channel <channel>",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "economy tax status",
+              "description": "See the tax pool",
+              "usage": "/economy tax status",
+              "permissions": []
+            },
+            {
+              "path": "economy tax trigger",
+              "description": "Start the waiting tax giveaway",
+              "usage": "/economy tax trigger",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "economy tax pay",
+              "description": "Donate to the tax pool",
+              "usage": "/economy tax pay <amount>",
+              "permissions": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "engagement",
+      "name": "Engagement",
+      "description": "Levels, giveaways, polls, suggestions, birthdays and a starboard.",
+      "commands": [
+        {
+          "name": "level",
+          "description": "Levels, leaderboard and XP settings",
+          "aliases": [
+            "rank",
+            "xp",
+            "levels"
+          ],
+          "usage": "/level",
+          "permissions": [],
+          "subcommands": [
+            {
+              "path": "level show",
+              "description": "Show your rank card, or someone else's",
+              "usage": "/level show [user]",
+              "permissions": []
+            },
+            {
+              "path": "level leaderboard",
+              "description": "Members with the most XP",
+              "usage": "/level leaderboard",
+              "permissions": []
+            },
+            {
+              "path": "level info",
+              "description": "How XP, rewards and multipliers work here",
+              "usage": "/level info",
+              "permissions": []
+            },
+            {
+              "path": "level set",
+              "description": "Set a member's level",
+              "usage": "/level set <user> <level>",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "level reset",
+              "description": "Delete a member's XP",
+              "usage": "/level reset <user>",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "level reset-all",
+              "description": "Delete the XP of everyone in the server",
+              "usage": "/level reset-all",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "level enable",
+              "description": "Turn leveling on",
+              "usage": "/level enable",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "level disable",
+              "description": "Turn leveling off, keeping everyone's XP",
+              "usage": "/level disable",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "level channel",
+              "description": "Post level-ups in a channel; leave empty to see the current one",
+              "usage": "/level channel [channel]",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "level announce",
+              "description": "Choose where level-ups are posted",
+              "usage": "/level announce <mode>",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "level message",
+              "description": "Change the level-up text",
+              "usage": "/level message <text>",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "level rates",
+              "description": "Change how much XP is earned",
+              "usage": "/level rates [message] [voice] [cooldown] [multiplier]",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "level reward add",
+              "description": "Give a role when members reach a level",
+              "usage": "/level reward add <level> <role>",
+              "permissions": [
+                "Manage Guild",
+                "Manage Roles"
+              ]
+            },
+            {
+              "path": "level reward remove",
+              "description": "Stop giving a reward role",
+              "usage": "/level reward remove <role>",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "level boost set",
+              "description": "Give a role or channel an XP multiplier",
+              "usage": "/level boost set <multiplier> [channel] [role]",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "level boost remove",
+              "description": "Remove the multiplier of a role or channel",
+              "usage": "/level boost remove [channel] [role]",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "level ignore add",
+              "description": "Stop XP in a channel or for a role",
+              "usage": "/level ignore add [channel] [role]",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "level ignore remove",
+              "description": "Allow XP in a channel or for a role again",
+              "usage": "/level ignore remove [channel] [role]",
+              "permissions": [
+                "Manage Guild"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "giveaway",
+          "description": "Run giveaways with a button to enter",
+          "aliases": [
+            "ga",
+            "giveaways"
+          ],
+          "usage": "/giveaway",
+          "permissions": [],
+          "subcommands": [
+            {
+              "path": "giveaway create",
+              "description": "Start a giveaway",
+              "usage": "/giveaway create [channel] <duration> <winners> [required_role] [min_level] <prize>",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "giveaway end",
+              "description": "End a giveaway now and draw the winners",
+              "usage": "/giveaway end <giveaway>",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "giveaway reroll",
+              "description": "Draw new winners for a finished giveaway",
+              "usage": "/giveaway reroll <giveaway> [winners]",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "giveaway cancel",
+              "description": "Stop a giveaway without a winner",
+              "usage": "/giveaway cancel <giveaway>",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "giveaway list",
+              "description": "Show running giveaways",
+              "usage": "/giveaway list",
+              "permissions": []
+            },
+            {
+              "path": "giveaway pingrole",
+              "description": "Show, choose or turn off the role to ping for new giveaways",
+              "usage": "/giveaway pingrole [role] [ping]",
+              "permissions": [
+                "Manage Guild"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "poll",
+          "description": "Ask the server a question",
+          "aliases": [
+            "vote",
+            "survey"
+          ],
+          "usage": "/poll",
+          "permissions": [],
+          "subcommands": [
+            {
+              "path": "poll create",
+              "description": "Start a poll with 2 to 10 options",
+              "usage": "/poll create [duration] [choices] [voters] <poll>",
+              "permissions": []
+            },
+            {
+              "path": "poll end",
+              "description": "Close a poll and show the result",
+              "usage": "/poll end <poll>",
+              "permissions": []
+            },
+            {
+              "path": "poll results",
+              "description": "Show the votes so far",
+              "usage": "/poll results <poll>",
+              "permissions": []
+            },
+            {
+              "path": "poll list",
+              "description": "Show open polls",
+              "usage": "/poll list",
+              "permissions": []
+            }
+          ]
+        },
+        {
+          "name": "suggest",
+          "description": "Suggest something for this server",
+          "aliases": [
+            "suggestion"
+          ],
+          "usage": "/suggest <suggestion>",
+          "permissions": [],
+          "subcommands": []
+        },
+        {
+          "name": "suggestions",
+          "description": "Set up and review suggestions",
+          "aliases": [
+            "setsuggestionchannel",
+            "setsuggest",
+            "suggestchannel",
+            "setsuggestions"
+          ],
+          "usage": "/suggestions",
+          "permissions": [
+            "Manage Guild"
+          ],
+          "subcommands": [
+            {
+              "path": "suggestions setup",
+              "description": "Choose where suggestions are posted",
+              "usage": "/suggestions setup [channel]",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "suggestions disable",
+              "description": "Stop taking suggestions",
+              "usage": "/suggestions disable",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "suggestions approve",
+              "description": "Approve a suggestion",
+              "usage": "/suggestions approve <number> [reason]",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "suggestions deny",
+              "description": "Deny a suggestion",
+              "usage": "/suggestions deny <number> [reason]",
+              "permissions": [
+                "Manage Guild"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "birthday",
+          "description": "Save your birthday and see upcoming ones",
+          "aliases": [
+            "bday",
+            "bd"
+          ],
+          "usage": "/birthday",
+          "permissions": [],
+          "subcommands": [
+            {
+              "path": "birthday set",
+              "description": "Save your birthday",
+              "usage": "/birthday set <date> [show_age]",
+              "permissions": []
+            },
+            {
+              "path": "birthday view",
+              "description": "Show a birthday",
+              "usage": "/birthday view [user]",
+              "permissions": []
+            },
+            {
+              "path": "birthday remove",
+              "description": "Delete your birthday",
+              "usage": "/birthday remove",
+              "permissions": []
+            },
+            {
+              "path": "birthday list",
+              "description": "All birthdays in this server",
+              "usage": "/birthday list",
+              "permissions": []
+            },
+            {
+              "path": "birthday upcoming",
+              "description": "Birthdays coming up",
+              "usage": "/birthday upcoming [days]",
+              "permissions": []
+            },
+            {
+              "path": "birthday setup",
+              "description": "Choose the channel, role, time zone and hour",
+              "usage": "/birthday setup [channel] [role] [hour] [time_zone]",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "birthday reset",
+              "description": "Let a member change their birthday before the 30 days are over",
+              "usage": "/birthday reset <user>",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "birthday disable",
+              "description": "Stop announcing birthdays",
+              "usage": "/birthday disable",
+              "permissions": [
+                "Manage Guild"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "starboard",
+          "description": "Repost messages that members star",
+          "aliases": [],
+          "usage": "/starboard",
+          "permissions": [],
+          "subcommands": [
+            {
+              "path": "starboard view",
+              "description": "Show the starboard settings",
+              "usage": "/starboard view",
+              "permissions": []
+            },
+            {
+              "path": "starboard setup",
+              "description": "Turn the starboard on",
+              "usage": "/starboard setup <channel> [threshold] [emoji]",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "starboard disable",
+              "description": "Turn the starboard off",
+              "usage": "/starboard disable",
+              "permissions": [
+                "Manage Guild"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "music",
+      "name": "Music",
+      "description": "Plays music in voice channels, with a queue, DJ mode and a music channel.",
+      "commands": [
+        {
+          "name": "play",
+          "description": "Play a song or playlist, or add it to the queue",
+          "aliases": [
+            "p"
+          ],
+          "usage": "/play <query>",
+          "permissions": [],
+          "subcommands": []
+        },
+        {
+          "name": "pause",
+          "description": "Pause the music",
+          "aliases": [],
+          "usage": "/pause",
+          "permissions": [],
+          "subcommands": []
+        },
+        {
+          "name": "resume",
+          "description": "Resume the music",
+          "aliases": [],
+          "usage": "/resume",
+          "permissions": [],
+          "subcommands": []
+        },
+        {
+          "name": "skip",
+          "description": "Skip this track, or vote to skip it",
+          "aliases": [
+            "s",
+            "next"
+          ],
+          "usage": "/skip",
+          "permissions": [],
+          "subcommands": []
+        },
+        {
+          "name": "stop",
+          "description": "Stop the music, clear the queue and leave",
+          "aliases": [
+            "leave",
+            "disconnect"
+          ],
+          "usage": "/stop",
+          "permissions": [],
+          "subcommands": []
+        },
+        {
+          "name": "queue",
+          "description": "Show what plays next",
+          "aliases": [
+            "q",
+            "list"
+          ],
+          "usage": "/queue",
+          "permissions": [],
+          "subcommands": []
+        },
+        {
+          "name": "nowplaying",
+          "description": "Show the current track and its progress",
+          "aliases": [
+            "np",
+            "current",
+            "now"
+          ],
+          "usage": "/nowplaying",
+          "permissions": [],
+          "subcommands": []
+        },
+        {
+          "name": "volume",
+          "description": "Show or change the volume",
+          "aliases": [
+            "vol"
+          ],
+          "usage": "/volume [level]",
+          "permissions": [],
+          "subcommands": []
+        },
+        {
+          "name": "loop",
+          "description": "Repeat the current track or the whole queue",
+          "aliases": [
+            "repeat"
+          ],
+          "usage": "/loop [mode]",
+          "permissions": [],
+          "subcommands": []
+        },
+        {
+          "name": "shuffle",
+          "description": "Shuffle the waiting tracks",
+          "aliases": [
+            "mix",
+            "random"
+          ],
+          "usage": "/shuffle",
+          "permissions": [],
+          "subcommands": []
+        },
+        {
+          "name": "recommend",
+          "description": "Queue songs similar to this one, or for a mood",
+          "aliases": [
+            "rec"
+          ],
+          "usage": "/recommend [mood]",
+          "permissions": [],
+          "subcommands": []
+        },
+        {
+          "name": "smartsearch",
+          "description": "Show the top 5 matches and pick one",
+          "aliases": [
+            "search",
+            "find",
+            "lookup"
+          ],
+          "usage": "/smartsearch <query>",
+          "permissions": [],
+          "subcommands": []
+        },
+        {
+          "name": "djmode",
+          "description": "Keep the music going with similar tracks",
+          "aliases": [
+            "dj",
+            "djprofile"
+          ],
+          "usage": "/djmode",
+          "permissions": [],
+          "subcommands": [
+            {
+              "path": "djmode on",
+              "description": "Add similar tracks when the queue runs out",
+              "usage": "/djmode on",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "djmode off",
+              "description": "Stop when the queue runs out",
+              "usage": "/djmode off",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "djmode profile",
+              "description": "Choose what DJ mode plays",
+              "usage": "/djmode profile <name>",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "djmode status",
+              "description": "Show whether DJ mode is on",
+              "usage": "/djmode status",
+              "permissions": []
+            }
+          ]
+        },
+        {
+          "name": "setmusicchannel",
+          "description": "Choose a channel where song names play without a prefix",
+          "aliases": [
+            "setmc",
+            "setmusic"
+          ],
+          "usage": "/setmusicchannel",
+          "permissions": [
+            "Manage Guild"
+          ],
+          "subcommands": [
+            {
+              "path": "setmusicchannel set",
+              "description": "Set the music channel, or show the current one",
+              "usage": "/setmusicchannel set [channel]",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "setmusicchannel off",
+              "description": "Turn the music channel off",
+              "usage": "/setmusicchannel off",
+              "permissions": [
+                "Manage Guild"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ai",
+      "name": "AI",
+      "description": "AI chat and text to speech.",
+      "commands": [
+        {
+          "name": "aichat",
+          "description": "Chat with the AI",
+          "aliases": [
+            "ai",
+            "chat",
+            "ask"
+          ],
+          "usage": "/aichat",
+          "permissions": [],
+          "subcommands": [
+            {
+              "path": "aichat ask",
+              "description": "Ask the AI something",
+              "usage": "/aichat ask <message>",
+              "permissions": []
+            },
+            {
+              "path": "aichat setup",
+              "description": "Choose a channel where the AI answers every message",
+              "usage": "/aichat setup <channel>",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "aichat disable",
+              "description": "Stop answering in the AI channel",
+              "usage": "/aichat disable",
+              "permissions": [
+                "Manage Guild"
+              ]
+            },
+            {
+              "path": "aichat reset",
+              "description": "Forget our conversation in this channel",
+              "usage": "/aichat reset",
+              "permissions": []
+            },
+            {
+              "path": "aichat personality",
+              "description": "Set the tone of the AI. Leave empty to clear it",
+              "usage": "/aichat personality [text]",
+              "permissions": [
+                "Manage Guild"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "tts",
+          "description": "Turn text into an audio file",
+          "aliases": [
+            "texttospeech",
+            "speak",
+            "say"
+          ],
+          "usage": "/tts [language] [ai] <text>",
+          "permissions": [],
+          "subcommands": []
+        }
+      ]
+    }
+  ]
+}
