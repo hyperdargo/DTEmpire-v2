@@ -1,15 +1,14 @@
 ---
 import '../styles/page.css';
 import Base from '../layouts/Base.astro';
-import Todo from '../components/Todo.astro';
 import { LINKS } from '../site.ts';
 ---
 <Base title="Privacy: what DTEmpire Bot stores and why" description="What DTEmpire Bot stores about servers and members, what it only processes in passing, who receives data, how long it is kept and how to have it deleted." path="/privacy">
   <header class="wrap page-head"><h1>Privacy</h1><p class="lead">What the bot keeps, what it only reads in passing, and how to have your data removed.</p></header>
   <div class="wrap prose legal">
-    <p class="note"><strong>Draft for the owner’s review.</strong> This is not legal advice. Highlighted parts must be filled in before launch. Last updated: <Todo what="date" /></p>
+    <p class="soft">Last updated: 28 December 2026</p>
     <section><h2>Who is responsible</h2>
-      <p>DTEmpire Bot is operated from Nepal by <Todo what="legal name of the operator, and registration details if any" />. For privacy questions, requests or complaints, write to <Todo what="contact email" /> or ask for a private ticket in the <a href={LINKS.support}>support server</a>. We answer within <Todo what="response time, for example 15 days" />.</p>
+      <p>DTEmpire Bot is operated from Nepal by DTEmpire (DargoTamber on Discord). It is an independent project, not a registered company. For privacy questions, requests or complaints, write to <a href="mailto:email@ankitgupta.com.np">email@ankitgupta.com.np</a> or ask for a private ticket in the <a href={LINKS.support}>support server</a>. We answer within 7 days.</p>
       <p>This page covers the bot and website we run. Someone else’s copy of the open-source code is their responsibility.</p>
     </section>
     <section><h2>What we store</h2>
@@ -32,8 +31,8 @@ import { LINKS } from '../site.ts';
       <p><strong>Snipe</strong> shows recently deleted messages to staff. It is off by default. When a server turns it on, deleted messages stay in the bot’s memory for up to one hour and are never written to disk. You can opt out in every server with <strong>/snipe privacy</strong>.</p>
     </section>
     <section><h2>AI chat and speech</h2>
-      <p>When you use AI chat, or write in a channel a server has set aside for it, your message is sent to our AI provider, <Todo what="name of the AI provider and a link to its privacy policy" />, to make the answer. The recent conversation is sent along for context. We hold it in memory for up to 30 minutes and do not write it to disk. The provider’s own rules apply to what it receives. Do not send it anything private.</p>
-      <p>Text to speech sends the text you type to the speech service we use, <Todo what="who runs the text-to-speech service, and how long it keeps text and audio" />.</p>
+      <p>When you use AI chat, or write in a channel a server has set aside for it, your message is sent to an AI provider to make the answer. We use a mix of <a href="https://policies.google.com/privacy">Google Gemini</a>, <a href="https://www.anthropic.com/legal/privacy">Anthropic Claude</a> and <a href="https://openai.com/policies/privacy-policy/">OpenAI ChatGPT</a>. The recent conversation is sent along for context. We hold it in memory for up to 30 minutes and do not write it to disk. Each provider’s own rules apply to what it receives. Do not send it anything private.</p>
+      <p>Text to speech sends the text you type to a text-to-speech service that we run ourselves.</p>
     </section>
     <section><h2>Dashboard sign-in</h2>
       <p>Signing in with Discord uses the <strong>identify</strong> and <strong>guilds</strong> permissions. They give us your user ID, name, avatar and the list of your servers. We do not get your password, email address or messages.</p>
@@ -42,9 +41,9 @@ import { LINKS } from '../site.ts';
     <section><h2>Who else receives data</h2>
       <ul>
         <li>Discord, which the bot works through.</li>
-        <li>The AI provider and the speech service, only when those features are used.</li>
+        <li>The AI providers named above, only when AI chat is used.</li>
         <li>Music sources, which receive the search words or link for a song but not who asked.</li>
-        <li>Our hosting provider: <Todo what="hosting provider and country where the data is stored" />.</li>
+        <li>Our hosting provider: Oracle Cloud. The data is stored in Mumbai, India.</li>
       </ul>
       <p>We do not sell data, use it for advertising or use it to train AI models. We share it with authorities only when the law requires it.</p>
     </section>
