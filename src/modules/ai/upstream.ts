@@ -4,7 +4,8 @@ import { UserError } from '../../core/errors.js';
 export interface ChatMessage { role: 'system' | 'user' | 'assistant'; content: string }
 export interface AiConfig { base: string; key: string | undefined; model: string | undefined }
 
-const CHAT_TIMEOUT_MS = 45_000;
+/** Routers that try several models in turn can need well over a minute. */
+export const CHAT_TIMEOUT_MS = 120_000;
 const MAX_CHAT_BYTES = 1_000_000;
 const MAX_ERROR_BYTES = 2_000;
 const MAX_REPLY_CHARACTERS = 6_000;

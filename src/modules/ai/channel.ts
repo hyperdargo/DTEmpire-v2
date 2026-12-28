@@ -13,6 +13,17 @@ import { aiConfig } from './upstream.js';
 /** One notice per member and half minute, so a flood of messages does not become a flood of replies. */
 const noticed = new TtlMap<string, true>(30_000, 10_000);
 
+/** Discord hides the typing sign after 10 seconds. */
+const TYPING_MS = 8_000;
+
+/** Shows the typing sign until `work` settles, so a slow answer does not look like silence. */
+export async function whileTyping<T>(channel: Pick<Message<true>['channel'], 'sendTyping'>, work: () => Promise<T>): Promise<T> {
+  const show = () => { channel.sendTyping().catch(() => undefined); };
+  show();
+  const timer = setInterval(show, TYPING_MS);
+  try { return await work(); } finally { clearInterval(timer); }
+}
+
 function shouldAnswer(app: App, message: Message<true>): boolean {
   if (app.settings.get(message.guildId, aiSettings).channel !== message.channelId) return false;
   // Mistyped commands are not questions.
@@ -23,9 +34,9 @@ function shouldAnswer(app: App, message: Message<true>): boolean {
 }
 
 export async function answerInChannel(app: App, message: Message<true>): Promise<void> {
-  await message.channel.sendTyping().catch(() => undefined);
   try {
-    const text = await aiFor(app).chat({ guildId: message.guildId, channelId: message.channelId, userId: message.author.id }, message.content);
+    const speaker = { guildId: message.guildId, channelId: message.channelId, userId: message.author.id };
+    const text = await whileTyping(message.channel, () => aiFor(app).chat(speaker, message.content));
     const [first, ...rest] = safeMessages(text);
     if (first) await replyOrSend(message, first);
     for (const part of rest) await message.channel.send(part);
